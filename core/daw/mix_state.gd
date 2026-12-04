@@ -637,9 +637,10 @@ func absolute_track_number(index: int) -> int:
 ## Whether `index` is a track that exists. Reaper's OSC reports every slot of its bank, so a
 ## 40-track session in a 64-wide bank arrives with 24 more tracks that are not there -- named
 ## "Track 41", faders at -inf -- and a desk that drew them was a desk 47 strips wide that lied
-## about the session in front of it. Unknown project size admits everything.
+## about the session in front of it. Unknown project size (-1) admits everything; an empty
+## project (0) admits nothing, or its 64 blank bank slots come up as 64 tracks.
 func in_project(index: int) -> bool:
-	return project_track_count <= 0 or absolute_track_number(index) <= project_track_count
+	return project_track_count < 0 or absolute_track_number(index) <= project_track_count
 
 
 ## Drop whatever the cache holds past the end of the project. For when the project's size

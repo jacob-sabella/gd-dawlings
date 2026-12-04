@@ -333,6 +333,7 @@ func _ready() -> void:
 	await _t("_test_the_room_keeps_listening_across_a_change_of_backend")
 	await _t("_test_a_session_code_is_a_door")
 	await _t("_test_a_restated_project_size_is_not_a_new_bank")
+	await _t("_test_an_empty_project_has_no_tracks")
 	await _t("_test_a_control_held_elsewhere_refuses_hands_but_still_moves")
 	await _t("_test_the_roster_is_the_hosts_word")
 	await _t("_test_the_host_keeps_one_hand_per_control")
@@ -15412,6 +15413,22 @@ func _test_a_restated_project_size_is_not_a_new_bank() -> void:
 	check("the project size announces a bank change once, not per restatement", count[0] == 1)
 	MixWire.apply(state, "/project/tracks", [41])
 	check("and again when it really changes", count[0] == 2)
+
+
+func _test_an_empty_project_has_no_tracks() -> void:
+	# Reaper's OSC streams every slot of its bank whether or not a track is there. A project of
+	# none is a size the bridge reports, not a size nobody has reported.
+	var state := MixState.new()
+	MixWire.apply(state, "/track/1/name", ["Track 1"])
+	MixWire.apply(state, "/track/2/name", ["Track 2"])
+	check("with the size unknown, bank slots are taken as tracks", state.track_indices().size() == 2)
+	MixWire.apply(state, "/project/tracks", [0])
+	check("an empty project drops the bank's blank slots", state.track_indices().is_empty())
+	MixWire.apply(state, "/track/3/name", ["Track 3"])
+	check("and takes no new ones", state.track_indices().is_empty())
+	MixWire.apply(state, "/project/tracks", [1])
+	MixWire.apply(state, "/track/1/name", ["Vocal"])
+	check("a first track comes up alone", state.track_indices() == [1])
 
 
 func _test_the_mix_survives_the_wire() -> void:
