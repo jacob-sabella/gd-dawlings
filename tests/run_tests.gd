@@ -334,6 +334,7 @@ func _ready() -> void:
 	await _t("_test_a_session_code_is_a_door")
 	await _t("_test_a_restated_project_size_is_not_a_new_bank")
 	await _t("_test_an_empty_project_has_no_tracks")
+	await _t("_test_an_empty_project_still_has_its_rack")
 	await _t("_test_a_control_held_elsewhere_refuses_hands_but_still_moves")
 	await _t("_test_the_roster_is_the_hosts_word")
 	await _t("_test_the_host_keeps_one_hand_per_control")
@@ -15429,6 +15430,31 @@ func _test_an_empty_project_has_no_tracks() -> void:
 	MixWire.apply(state, "/project/tracks", [1])
 	MixWire.apply(state, "/track/1/name", ["Vocal"])
 	check("a first track comes up alone", state.track_indices() == [1])
+
+
+## A Reaper project with no tracks yet: the rack stands empty and says so, then racks the first
+## track once Reaper reports one.
+func _test_an_empty_project_still_has_its_rack() -> void:
+	DAW.use(OfflineBackend.new())
+	DAW.state.tracks.clear()
+	MixWire.apply(DAW.state, "/project/tracks", [0])
+	var rack := RackSurface.new()
+	add_child(rack)
+	rack._process(0.0)
+	var built := rack.find_children("*", "Node3D", true, false).filter(
+			func(n): return not n.is_queued_for_deletion())
+	check("an empty project still has a rack standing (%d parts)" % built.size(), built.size() > 0)
+	check("which says there are no tracks", rack._empty_label != null
+			and rack._empty_label.text == "NO TRACKS YET")
+	check("and made none", DAW.state.track_indices().is_empty())
+	MixWire.apply(DAW.state, "/project/tracks", [1])
+	MixWire.apply(DAW.state, "/track/1/name", ["Vocal"])
+	rack._process(0.0)
+	check("a track arriving is racked (%d)" % rack.track_index, rack.track_index == 1)
+	check("with its window", rack._picker != null)
+	rack.queue_free()
+	remove_child(rack)
+	DAW.use(OfflineBackend.new())
 
 
 func _test_the_mix_survives_the_wire() -> void:
