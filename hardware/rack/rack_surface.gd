@@ -172,12 +172,14 @@ func _rebuild() -> void:
 	_units.clear()
 	_settle_track()
 	_built_chain = _chain_key()
-	if not DAW.state.tracks.has(track_index):
-		return
+	# A project with no tracks still gets its rack, empty and saying why: a rack that is not
+	# there at all reads as a rack that failed to load.
+	var no_track := not DAW.state.tracks.has(track_index)
 
 	var slots: Array = []
-	for fx_index in DAW.state.track(track_index).plugins():
-		slots.append([track_index, fx_index])
+	if not no_track:
+		for fx_index in DAW.state.track(track_index).plugins():
+			slots.append([track_index, fx_index])
 	# Never fewer than MIN_ROWS: a two-plugin chain in a two-row frame is a shelf, and a rack
 	# that changed size with every track scrolled through would move what you are looking at.
 	# An empty chain is still a rack, with its window, so there is somewhere to scroll from.
@@ -229,6 +231,9 @@ func _rebuild() -> void:
 	for bank in banks:
 		if bank != null:
 			bank.commit()
+	if no_track:
+		_build_empty_label("NO TRACKS YET", per_bay * unit_height)
+		return
 	if pinned:
 		_build_name_strip(per_bay * unit_height)
 	else:
@@ -238,15 +243,20 @@ func _rebuild() -> void:
 	_build_find(per_bay * unit_height)
 	_build_out(per_bay * unit_height)
 	if slots.is_empty():
-		_empty_label = Label3D.new()
-		_empty_label.name = "Empty"
-		_empty_label.text = "NO PLUGINS ON THIS TRACK"
-		_empty_label.font_size = 64
-		_empty_label.pixel_size = 0.00019
-		_empty_label.modulate = Color(0.62, 0.65, 0.70)
-		_empty_label.position = Vector3(0, per_bay * unit_height * 0.5, 0.004)
-		Lettering.range_to_legibility(_empty_label)
-		_adopt(_empty_label)
+		_build_empty_label("NO PLUGINS ON THIS TRACK", per_bay * unit_height)
+
+
+## The words across an empty rack, halfway up its bay.
+func _build_empty_label(words: String, bay_height: float) -> void:
+	_empty_label = Label3D.new()
+	_empty_label.name = "Empty"
+	_empty_label.text = words
+	_empty_label.font_size = 64
+	_empty_label.pixel_size = 0.00019
+	_empty_label.modulate = Color(0.62, 0.65, 0.70)
+	_empty_label.position = Vector3(0, bay_height * 0.5, 0.004)
+	Lettering.range_to_legibility(_empty_label)
+	_adopt(_empty_label)
 
 
 ## One bank each for the faceplates, knobs, power buttons and their lamps, shared by every unit.
