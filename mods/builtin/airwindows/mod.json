@@ -13,7 +13,7 @@
  "source": {
   "kind": "submodule",
   "path": "vendor/airwindows",
-  "commit": "94cb679",
+  "commit": "9ee15bc",
   "upstream": "https://github.com/airwindows/airwindows"
  },
  "groups": [
@@ -65,7 +65,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.00093985,
+       "effect": 0.00093633,
        "a": 0.5,
        "b": 1.0
       }
@@ -122,7 +122,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.002819549,
+       "effect": 0.002808989,
        "a": 0.5,
        "b": 1.0
       }
@@ -179,7 +179,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.004699248,
+       "effect": 0.004681648,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -246,7 +246,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.006578947,
+       "effect": 0.006554307,
        "a": 0.0,
        "b": 0.883,
        "c": 0.0
@@ -308,7 +308,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.008458647,
+       "effect": 0.008426966,
        "a": 0.0,
        "b": 0.0,
        "c": 0.7,
@@ -380,7 +380,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.010338346,
+       "effect": 0.010299625,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -457,7 +457,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.012218045,
+       "effect": 0.012172285,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -534,7 +534,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.014097744,
+       "effect": 0.014044944,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -606,7 +606,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.015977444,
+       "effect": 0.015917603,
        "a": 0.75,
        "b": 0.5
       }
@@ -663,7 +663,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.017857143,
+       "effect": 0.017790262,
        "a": 0.75,
        "b": 0.5,
        "c": 0.52,
@@ -730,7 +730,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.019736842,
+       "effect": 0.019662921,
        "a": 0.5,
        "b": 0.4,
        "c": 0.5,
@@ -817,7 +817,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.021616541,
+       "effect": 0.021535581,
        "a": 0.5,
        "b": 0.5,
        "c": 0.0,
@@ -884,7 +884,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.023496241,
+       "effect": 0.02340824,
        "a": 0.7,
        "b": 0.3333,
        "c": 0.25,
@@ -926,8 +926,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#301529",
-    "accent": "#FF8CE2",
+    "face": "#35122C",
+    "accent": "#FF8CE1",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -951,7 +951,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.02537594,
+       "effect": 0.025280899,
        "a": 0.42
       }
      }
@@ -1003,7 +1003,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.027255639,
+       "effect": 0.027153558,
        "a": 0.75
       }
      }
@@ -1055,7 +1055,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.029135338,
+       "effect": 0.029026217,
        "a": 0.75
       }
      }
@@ -1107,7 +1107,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.031015038,
+       "effect": 0.030898876,
        "a": 0.5,
        "b": 1.0
       }
@@ -1164,7 +1164,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.032894737,
+       "effect": 0.032771536,
        "a": 0.1,
        "b": 0.5,
        "c": 0.0,
@@ -1231,7 +1231,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.034774436,
+       "effect": 0.034644195,
        "a": 0.25,
        "b": 1.0
       }
@@ -1288,7 +1288,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.036654135,
+       "effect": 0.036516854,
        "a": 0.25,
        "b": 0.0,
        "c": 1.0
@@ -1350,7 +1350,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.038533835,
+       "effect": 0.038389513,
        "a": 0.0
       }
      }
@@ -1402,7 +1402,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.040413534,
+       "effect": 0.040262172,
        "a": 0.75,
        "b": 0.0,
        "c": 0.75,
@@ -1444,7 +1444,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#352412",
+    "face": "#392B1C",
     "accent": "#FFC88C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
@@ -1469,7 +1469,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.042293233,
+       "effect": 0.042134831,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -1516,7 +1516,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#302315",
+    "face": "#352412",
     "accent": "#FFC68C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
@@ -1541,7 +1541,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.044172932,
+       "effect": 0.044007491,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -1608,7 +1608,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.046052632,
+       "effect": 0.04588015,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5
@@ -1670,7 +1670,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.047932331,
+       "effect": 0.047752809,
        "a": 0.25,
        "b": 0.5
       }
@@ -1727,7 +1727,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.04981203,
+       "effect": 0.049625468,
        "a": 0.5,
        "b": 0.25,
        "c": 0.5
@@ -1789,7 +1789,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.051691729,
+       "effect": 0.051498127,
        "a": 0.5,
        "b": 0.5,
        "c": 0.75
@@ -1851,7 +1851,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.053571429,
+       "effect": 0.053370787,
        "a": 0.25,
        "b": 0.618,
        "c": 0.5,
@@ -1923,7 +1923,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.055451128,
+       "effect": 0.055243446,
        "a": 0.5,
        "b": 0.75,
        "c": 0.5,
@@ -1995,7 +1995,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.057330827,
+       "effect": 0.057116105,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -2082,7 +2082,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.059210526,
+       "effect": 0.058988764,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -2169,7 +2169,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.061090226,
+       "effect": 0.060861423,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -2231,7 +2231,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.062969925,
+       "effect": 0.062734082,
        "a": 0.5,
        "b": 0.5,
        "c": 0.8,
@@ -2273,7 +2273,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#392614",
+    "face": "#3D2D1F",
     "accent": "#FFC38C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
@@ -2298,7 +2298,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.064849624,
+       "effect": 0.064606742,
        "a": 1.0,
        "b": 0.5,
        "c": 0.5,
@@ -2365,7 +2365,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.066729323,
+       "effect": 0.066479401,
        "a": 1.0,
        "b": 0.5,
        "c": 0.5,
@@ -2437,7 +2437,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.068609023,
+       "effect": 0.06835206,
        "a": 1.0,
        "b": 0.5,
        "c": 0.5,
@@ -2504,7 +2504,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.070488722,
+       "effect": 0.070224719,
        "a": 0.25,
        "b": 0.0
       }
@@ -2561,7 +2561,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.072368421,
+       "effect": 0.072097378,
        "a": 0.0,
        "b": 0.5,
        "c": 0.7071,
@@ -2633,7 +2633,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.07424812,
+       "effect": 0.073970037,
        "a": 0.0,
        "b": 0.0,
        "c": 0.0,
@@ -2700,7 +2700,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.07612782,
+       "effect": 0.075842697,
        "a": 1.0,
        "b": 0.5,
        "c": 0.5,
@@ -2767,7 +2767,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.078007519,
+       "effect": 0.077715356,
        "a": 0.5,
        "b": 0.75,
        "c": 0.5
@@ -2829,7 +2829,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.079887218,
+       "effect": 0.079588015,
        "a": 1.0,
        "b": 0.5,
        "c": 0.5,
@@ -2896,7 +2896,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.081766917,
+       "effect": 0.081460674,
        "a": 0.75,
        "b": 0.0,
        "c": 0.5,
@@ -2963,7 +2963,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.083646617,
+       "effect": 0.083333333,
        "a": 0.5,
        "b": 1.0
       }
@@ -3020,7 +3020,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.085526316,
+       "effect": 0.085205993,
        "a": 0.5,
        "b": 0.0,
        "c": 0.5,
@@ -3087,7 +3087,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.087406015,
+       "effect": 0.087078652,
        "a": 0.5
       }
      }
@@ -3139,7 +3139,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.089285714,
+       "effect": 0.088951311,
        "a": 0.75,
        "b": 0.5
       }
@@ -3196,7 +3196,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.091165414,
+       "effect": 0.09082397,
        "a": 0.25,
        "b": 1.0
       }
@@ -3253,7 +3253,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.093045113,
+       "effect": 0.092696629,
        "a": 0.0,
        "b": 0.25
       }
@@ -3310,7 +3310,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.094924812,
+       "effect": 0.094569288,
        "a": 0.25,
        "b": 0.0,
        "c": 0.0
@@ -3372,7 +3372,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.096804511,
+       "effect": 0.096441948,
        "a": 0.2,
        "b": 0.2,
        "c": 0.0,
@@ -3439,7 +3439,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.098684211,
+       "effect": 0.098314607,
        "a": 1.0,
        "b": 0.0,
        "c": 0.0,
@@ -3506,7 +3506,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.10056391,
+       "effect": 0.100187266,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -3603,7 +3603,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.102443609,
+       "effect": 0.102059925,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5,
@@ -3645,8 +3645,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#391431",
-    "accent": "#FF8CE5",
+    "face": "#3D1F36",
+    "accent": "#FF8CE4",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -3670,7 +3670,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.104323308,
+       "effect": 0.103932584,
        "a": 0.5,
        "b": 1.0
       }
@@ -3727,7 +3727,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.106203008,
+       "effect": 0.105805243,
        "a": 0.25,
        "b": 0.5,
        "c": 1.0
@@ -3789,7 +3789,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.108082707,
+       "effect": 0.107677903,
        "a": 0.0
       }
      }
@@ -3841,7 +3841,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.109962406,
+       "effect": 0.109550562,
        "a": 0.0
       }
      }
@@ -3893,7 +3893,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.111842105,
+       "effect": 0.111423221,
        "a": 0.0,
        "b": 0.66,
        "c": 0.33,
@@ -3945,7 +3945,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#3D2E1F",
+    "face": "#302215",
     "accent": "#FFC58C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
@@ -3970,7 +3970,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.113721805,
+       "effect": 0.11329588,
        "a": 0.75,
        "b": 0.0
       }
@@ -4002,8 +4002,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#3D291F",
-    "accent": "#FFB28C",
+    "face": "#301E15",
+    "accent": "#FFB38C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -4027,7 +4027,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.115601504,
+       "effect": 0.115168539,
        "a": 0.74,
        "b": 0.3333,
        "c": 0.3333,
@@ -4069,8 +4069,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#3D1A33",
-    "accent": "#FF8CDD",
+    "face": "#301127",
+    "accent": "#FF8CDC",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -4094,7 +4094,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.117481203,
+       "effect": 0.117041199,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -4166,7 +4166,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.119360902,
+       "effect": 0.118913858,
        "a": 0.5
       }
      }
@@ -4218,7 +4218,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.121240602,
+       "effect": 0.120786517,
        "a": 0.75,
        "b": 0.0,
        "c": 1.0
@@ -4280,7 +4280,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.123120301,
+       "effect": 0.122659176,
        "a": 1.0,
        "b": 0.0,
        "c": 0.0,
@@ -4347,7 +4347,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.125,
+       "effect": 0.124531835,
        "a": 0.35,
        "b": 0.35,
        "c": 0.35,
@@ -4419,7 +4419,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.126879699,
+       "effect": 0.126404494,
        "a": 0.34,
        "b": 0.31,
        "c": 0.28,
@@ -4486,7 +4486,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.128759398,
+       "effect": 0.128277154,
        "a": 0.0,
        "b": 0.0
       }
@@ -4518,7 +4518,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#301525",
+    "face": "#351226",
     "accent": "#FF8CCE",
     "pattern": "bars",
     "tagline": "TONE COLOR"
@@ -4543,7 +4543,69 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.130639098,
+       "effect": 0.130149813,
+       "a": 0.0,
+       "b": 0.0,
+       "c": 1.0
+      }
+     }
+    },
+    "cables": [],
+    "ins": {
+     "l": [
+      "fx.l"
+     ],
+     "r": [
+      "fx.r"
+     ]
+    },
+    "outs": {
+     "l": "fx.l",
+     "r": "fx.r"
+    },
+    "knobs": {
+     "a": {
+      "to": "fx.a",
+      "label": "CONSOLE TYPE"
+     },
+     "b": {
+      "to": "fx.b",
+      "label": "DRIVE"
+     },
+     "c": {
+      "to": "fx.c",
+      "label": "OUTPUT"
+     }
+    },
+    "meter_from": "fx"
+   },
+   "skin": {
+    "face": "#301525",
+    "accent": "#FF8CD0",
+    "pattern": "bars",
+    "tagline": "TONE COLOR"
+   },
+   "pad_knobs": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "kind": "rack_module",
+   "type": "builtin.aw.channel6",
+   "title": "CHANNEL6",
+   "group": "Airwindows",
+   "kinds": [
+    "Tone Color"
+   ],
+   "blurb": "Channel6 uses the Spiral algorithm.",
+   "sound": {
+    "kind": "composite",
+    "modules": {
+     "fx": {
+      "type": "builtin.airwindows",
+      "knobs": {
+       "effect": 0.132022472,
        "a": 0.0,
        "b": 0.0,
        "c": 1.0
@@ -4581,7 +4643,7 @@
    },
    "skin": {
     "face": "#3D1F31",
-    "accent": "#FF8CD0",
+    "accent": "#FF8CD1",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -4592,20 +4654,20 @@
   },
   {
    "kind": "rack_module",
-   "type": "builtin.aw.channel6",
-   "title": "CHANNEL6",
+   "type": "builtin.aw.channel7",
+   "title": "CHANNEL7",
    "group": "Airwindows",
    "kinds": [
     "Tone Color"
    ],
-   "blurb": "Channel6 uses the Spiral algorithm.",
+   "blurb": "Channel7 improves slew clipping and lets you blend Channel 6 and 5.",
    "sound": {
     "kind": "composite",
     "modules": {
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.132518797,
+       "effect": 0.133895131,
        "a": 0.0,
        "b": 0.0,
        "c": 1.0
@@ -4642,8 +4704,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#39142A",
-    "accent": "#FF8CD1",
+    "face": "#39142B",
+    "accent": "#FF8CD3",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -4654,20 +4716,20 @@
   },
   {
    "kind": "rack_module",
-   "type": "builtin.aw.channel7",
-   "title": "CHANNEL7",
+   "type": "builtin.aw.channel8",
+   "title": "CHANNEL8",
    "group": "Airwindows",
    "kinds": [
     "Tone Color"
    ],
-   "blurb": "Channel7 improves slew clipping and lets you blend Channel 6 and 5.",
+   "blurb": "Channel8 is Channel7 with updates from Capacitor2 and Slew3. More and better of what Channel is.",
    "sound": {
     "kind": "composite",
     "modules": {
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.134398496,
+       "effect": 0.13576779,
        "a": 0.0,
        "b": 0.0,
        "c": 1.0
@@ -4705,69 +4767,7 @@
    },
    "skin": {
     "face": "#351629",
-    "accent": "#FF8CD3",
-    "pattern": "bars",
-    "tagline": "TONE COLOR"
-   },
-   "pad_knobs": [
-    "a",
-    "b"
-   ]
-  },
-  {
-   "kind": "rack_module",
-   "type": "builtin.aw.channel8",
-   "title": "CHANNEL8",
-   "group": "Airwindows",
-   "kinds": [
-    "Tone Color"
-   ],
-   "blurb": "Channel8 is Channel7 with updates from Capacitor2 and Slew3. More and better of what Channel is.",
-   "sound": {
-    "kind": "composite",
-    "modules": {
-     "fx": {
-      "type": "builtin.airwindows",
-      "knobs": {
-       "effect": 0.136278195,
-       "a": 0.0,
-       "b": 0.0,
-       "c": 1.0
-      }
-     }
-    },
-    "cables": [],
-    "ins": {
-     "l": [
-      "fx.l"
-     ],
-     "r": [
-      "fx.r"
-     ]
-    },
-    "outs": {
-     "l": "fx.l",
-     "r": "fx.r"
-    },
-    "knobs": {
-     "a": {
-      "to": "fx.a",
-      "label": "CONSOLE TYPE"
-     },
-     "b": {
-      "to": "fx.b",
-      "label": "DRIVE"
-     },
-     "c": {
-      "to": "fx.c",
-      "label": "OUTPUT"
-     }
-    },
-    "meter_from": "fx"
-   },
-   "skin": {
-    "face": "#301828",
-    "accent": "#FF8CD5",
+    "accent": "#FF8CD4",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -4791,7 +4791,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.138157895,
+       "effect": 0.137640449,
        "a": 0.0,
        "b": 0.0,
        "c": 1.0
@@ -4828,8 +4828,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#3D1F36",
-    "accent": "#FF8CE4",
+    "face": "#301529",
+    "accent": "#FF8CE2",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -4853,7 +4853,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.140037594,
+       "effect": 0.139513109,
        "a": 0.0,
        "b": 0.25,
        "c": 1.0
@@ -4915,7 +4915,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.141917293,
+       "effect": 0.141385768,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -4987,8 +4987,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#351F16",
-    "accent": "#FFAF8C",
+    "face": "#391F14",
+    "accent": "#FFB08C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -5012,7 +5012,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.143796992,
+       "effect": 0.143258427,
        "a": 0.5,
        "b": 0.8,
        "c": 0.7,
@@ -5084,8 +5084,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#39271C",
-    "accent": "#FFB68C",
+    "face": "#3D271A",
+    "accent": "#FFB78C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -5109,7 +5109,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.145676692,
+       "effect": 0.145131086,
        "a": 0.6,
        "b": 0.8,
        "c": 0.7,
@@ -5181,8 +5181,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#392014",
-    "accent": "#FFB08C",
+    "face": "#3D291F",
+    "accent": "#FFB28C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -5206,7 +5206,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.147556391,
+       "effect": 0.147003745,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -5268,7 +5268,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.14943609,
+       "effect": 0.148876404,
        "a": 0.5,
        "b": 0.5,
        "c": 0.8
@@ -5330,7 +5330,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.151315789,
+       "effect": 0.150749064,
        "a": 1.0,
        "b": 0.5
       }
@@ -5387,7 +5387,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.153195489,
+       "effect": 0.152621723,
        "a": 0.7,
        "b": 0.3333,
        "c": 0.3333,
@@ -5429,8 +5429,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#301127",
-    "accent": "#FF8CDB",
+    "face": "#351A2C",
+    "accent": "#FF8CDA",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -5454,7 +5454,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.155075188,
+       "effect": 0.154494382,
        "a": 0.5,
        "b": 1.0
       }
@@ -5511,7 +5511,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.156954887
+       "effect": 0.156367041
       }
      }
     },
@@ -5553,7 +5553,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.158834586
+       "effect": 0.1582397
       }
      }
     },
@@ -5595,7 +5595,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.160714286
+       "effect": 0.16011236
       }
      }
     },
@@ -5637,7 +5637,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.162593985
+       "effect": 0.161985019
       }
      }
     },
@@ -5679,7 +5679,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.164473684,
+       "effect": 0.163857678,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -5741,7 +5741,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.166353383,
+       "effect": 0.165730337,
        "a": 0.0,
        "b": 0.5,
        "c": 1.0
@@ -5803,7 +5803,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.168233083,
+       "effect": 0.167602996,
        "a": 0.0,
        "b": 0.25,
        "c": 1.0
@@ -5865,7 +5865,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.170112782,
+       "effect": 0.169475655,
        "a": 0.5,
        "b": 0.5,
        "c": 0.25,
@@ -5937,7 +5937,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.171992481,
+       "effect": 0.171348315,
        "a": 0.75,
        "b": 0.5,
        "c": 0.5,
@@ -6009,7 +6009,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.17387218,
+       "effect": 0.173220974,
        "a": 0.5,
        "b": 0.5
       }
@@ -6066,7 +6066,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.17575188,
+       "effect": 0.175093633,
        "a": 0.5,
        "b": 0.5
       }
@@ -6123,7 +6123,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.177631579,
+       "effect": 0.176966292,
        "a": 1.0
       }
      }
@@ -6175,7 +6175,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.179511278,
+       "effect": 0.178838951,
        "a": 1.0
       }
      }
@@ -6227,7 +6227,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.181390977,
+       "effect": 0.18071161,
        "a": 1.0
       }
      }
@@ -6279,7 +6279,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.183270677,
+       "effect": 0.18258427,
        "a": 1.0
       }
      }
@@ -6331,7 +6331,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.185150376,
+       "effect": 0.184456929,
        "a": 1.0
       }
      }
@@ -6383,7 +6383,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.187030075,
+       "effect": 0.186329588,
        "a": 1.0
       }
      }
@@ -6435,7 +6435,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.188909774,
+       "effect": 0.188202247,
        "a": 1.0
       }
      }
@@ -6487,7 +6487,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.190789474,
+       "effect": 0.190074906,
        "a": 1.0
       }
      }
@@ -6539,7 +6539,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.192669173,
+       "effect": 0.191947566,
        "a": 0.39
       }
      }
@@ -6591,7 +6591,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.194548872,
+       "effect": 0.193820225,
        "a": 0.75
       }
      }
@@ -6643,7 +6643,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.196428571,
+       "effect": 0.195692884,
        "a": 0.39
       }
      }
@@ -6695,7 +6695,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.198308271
+       "effect": 0.197565543
       }
      }
     },
@@ -6737,7 +6737,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.20018797
+       "effect": 0.199438202
       }
      }
     },
@@ -6779,7 +6779,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.202067669,
+       "effect": 0.201310861,
        "a": 0.5
       }
      }
@@ -6831,7 +6831,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.203947368
+       "effect": 0.203183521
       }
      }
     },
@@ -6873,7 +6873,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.205827068
+       "effect": 0.20505618
       }
      }
     },
@@ -6915,7 +6915,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.207706767,
+       "effect": 0.206928839,
        "a": 0.75
       }
      }
@@ -6967,7 +6967,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.209586466,
+       "effect": 0.208801498,
        "a": 0.5
       }
      }
@@ -7019,7 +7019,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.211466165,
+       "effect": 0.210674157,
        "a": 0.75
       }
      }
@@ -7071,7 +7071,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.213345865
+       "effect": 0.212546816
       }
      }
     },
@@ -7113,7 +7113,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.215225564
+       "effect": 0.214419476
       }
      }
     },
@@ -7155,7 +7155,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.217105263,
+       "effect": 0.216292135,
        "a": 0.75
       }
      }
@@ -7207,7 +7207,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.218984962,
+       "effect": 0.218164794,
        "a": 0.25,
        "b": 0.5
       }
@@ -7264,7 +7264,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.220864662,
+       "effect": 0.220037453,
        "a": 0.5,
        "b": 0.5
       }
@@ -7321,7 +7321,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.222744361,
+       "effect": 0.221910112,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -7408,7 +7408,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.22462406,
+       "effect": 0.223782772,
        "a": 0.0,
        "b": 0.0,
        "c": 0.5,
@@ -7515,7 +7515,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.226503759,
+       "effect": 0.225655431,
        "a": 0.5,
        "b": 0.0,
        "c": 0.5,
@@ -7622,7 +7622,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.228383459,
+       "effect": 0.22752809,
        "a": 1.0
       }
      }
@@ -7674,7 +7674,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.230263158,
+       "effect": 0.229400749,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -7746,7 +7746,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.232142857,
+       "effect": 0.231273408,
        "a": 1.0
       }
      }
@@ -7798,7 +7798,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.234022556,
+       "effect": 0.233146067,
        "a": 0.25,
        "b": 0.25,
        "c": 0.0,
@@ -7875,7 +7875,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.235902256,
+       "effect": 0.235018727,
        "a": 0.75
       }
      }
@@ -7927,7 +7927,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.237781955,
+       "effect": 0.236891386,
        "a": 0.5,
        "b": 0.25,
        "c": 0.0,
@@ -8004,7 +8004,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.239661654,
+       "effect": 0.238764045,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -8106,7 +8106,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.241541353,
+       "effect": 0.240636704,
        "a": 0.0,
        "b": 0.0,
        "c": 0.5,
@@ -8213,7 +8213,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.243421053,
+       "effect": 0.242509363,
        "a": 0.5,
        "b": 0.0,
        "c": 0.5,
@@ -8320,7 +8320,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.245300752,
+       "effect": 0.244382022,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -8427,7 +8427,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.247180451,
+       "effect": 0.246254682,
        "a": 0.0,
        "b": 0.0,
        "c": 0.5,
@@ -8534,7 +8534,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.24906015,
+       "effect": 0.248127341,
        "a": 0.0,
        "b": 0.0,
        "c": 0.5,
@@ -8641,7 +8641,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.25093985,
+       "effect": 0.25,
        "a": 0.0,
        "b": 0.0,
        "c": 0.5,
@@ -8748,7 +8748,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.252819549
+       "effect": 0.251872659
       }
      }
     },
@@ -8790,7 +8790,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.254699248,
+       "effect": 0.253745318,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0,
@@ -8862,7 +8862,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.256578947,
+       "effect": 0.255617978,
        "a": 0.26,
        "b": 0.26,
        "c": 1.0
@@ -8924,7 +8924,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.258458647,
+       "effect": 0.257490637,
        "a": 0.5,
        "b": 0.5
       }
@@ -8956,7 +8956,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#392618",
+    "face": "#3D2615",
     "accent": "#FFBD8C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
@@ -8981,7 +8981,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.260338346,
+       "effect": 0.259363296,
        "a": 0.5,
        "b": 0.0,
        "c": 1.0,
@@ -9048,7 +9048,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.262218045,
+       "effect": 0.261235955,
        "a": 0.25,
        "b": 1.0
       }
@@ -9105,7 +9105,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.264097744,
+       "effect": 0.263108614,
        "a": 0.7,
        "b": 1.0,
        "c": 0.25,
@@ -9147,8 +9147,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#351A2C",
-    "accent": "#FF8CDA",
+    "face": "#39182E",
+    "accent": "#FF8CD9",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -9172,7 +9172,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.265977444,
+       "effect": 0.264981273,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -9279,7 +9279,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.267857143,
+       "effect": 0.266853933,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -9376,7 +9376,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.269736842
+       "effect": 0.268726592
       }
      }
     },
@@ -9418,7 +9418,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.271616541,
+       "effect": 0.270599251,
        "a": 0.5,
        "b": 0.75
       }
@@ -9475,7 +9475,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.273496241,
+       "effect": 0.27247191,
        "a": 0.5,
        "b": 1.0,
        "c": 1.0,
@@ -9542,7 +9542,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.27537594,
+       "effect": 0.274344569,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -9604,7 +9604,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.277255639,
+       "effect": 0.276217228,
        "a": 0.5
       }
      }
@@ -9656,7 +9656,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.279135338,
+       "effect": 0.278089888,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5,
@@ -9728,7 +9728,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.281015038,
+       "effect": 0.279962547,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -9790,7 +9790,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.282894737,
+       "effect": 0.281835206,
        "a": 0.5
       }
      }
@@ -9842,7 +9842,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.284774436,
+       "effect": 0.283707865,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -9914,7 +9914,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.286654135,
+       "effect": 0.285580524,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -9976,7 +9976,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.288533835,
+       "effect": 0.287453184,
        "a": 1.0,
        "b": 1.0
       }
@@ -10033,7 +10033,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.290413534,
+       "effect": 0.289325843,
        "a": 0.0,
        "b": 0.0,
        "c": 0.0,
@@ -10120,7 +10120,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.292293233,
+       "effect": 0.291198502,
        "a": 0.25,
        "b": 0.0,
        "c": 1.0,
@@ -10187,7 +10187,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.294172932,
+       "effect": 0.293071161,
        "a": 0.25,
        "b": 0.0,
        "c": 1.0,
@@ -10254,7 +10254,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.296052632,
+       "effect": 0.29494382,
        "a": 0.0,
        "b": 0.0,
        "c": 1.0,
@@ -10321,7 +10321,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.297932331,
+       "effect": 0.296816479,
        "a": 1.0,
        "b": 1.0
       }
@@ -10378,7 +10378,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.29981203,
+       "effect": 0.298689139,
        "a": 1.0,
        "b": 1.0,
        "c": 1.0,
@@ -10445,7 +10445,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.301691729,
+       "effect": 0.300561798,
        "a": 1.0,
        "b": 1.0,
        "c": 1.0
@@ -10507,7 +10507,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.303571429,
+       "effect": 0.302434457,
        "a": 0.618,
        "b": 0.618,
        "c": 0.382,
@@ -10574,7 +10574,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.305451128,
+       "effect": 0.304307116,
        "a": 0.75,
        "b": 1.0,
        "c": 0.0,
@@ -10651,7 +10651,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.307330827
+       "effect": 0.306179775
       }
      }
     },
@@ -10693,7 +10693,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.309210526,
+       "effect": 0.308052434,
        "a": 0.25,
        "b": 0.18,
        "c": 0.26,
@@ -10770,7 +10770,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.311090226,
+       "effect": 0.309925094,
        "a": 0.0,
        "b": 1.0
       }
@@ -10827,7 +10827,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.312969925,
+       "effect": 0.311797753,
        "a": 0.1,
        "b": 1.0,
        "c": 0.0,
@@ -10899,7 +10899,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.314849624,
+       "effect": 0.313670412,
        "a": 0.25
       }
      }
@@ -10951,7 +10951,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.316729323,
+       "effect": 0.315543071,
        "a": 0.75
       }
      }
@@ -11003,7 +11003,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.318609023,
+       "effect": 0.31741573,
        "a": 0.5,
        "b": 0.5,
        "c": 0.2,
@@ -11075,7 +11075,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.320488722,
+       "effect": 0.31928839,
        "a": 0.0,
        "b": 1.0
       }
@@ -11132,7 +11132,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.322368421,
+       "effect": 0.321161049,
        "a": 0.85,
        "b": 0.618,
        "c": 0.618
@@ -11194,7 +11194,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.32424812,
+       "effect": 0.323033708,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -11256,7 +11256,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.32612782,
+       "effect": 0.324906367,
        "a": 0.75,
        "b": 0.5,
        "c": 0.5,
@@ -11323,7 +11323,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.328007519,
+       "effect": 0.326779026,
        "a": 1.0
       }
      }
@@ -11375,7 +11375,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.329887218,
+       "effect": 0.328651685,
        "a": 0.75,
        "b": 0.25
       }
@@ -11432,7 +11432,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.331766917
+       "effect": 0.330524345
       }
      }
     },
@@ -11474,7 +11474,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.333646617
+       "effect": 0.332397004
       }
      }
     },
@@ -11516,7 +11516,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.335526316,
+       "effect": 0.334269663,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0,
@@ -11598,7 +11598,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.337406015,
+       "effect": 0.336142322,
        "a": 0.2,
        "b": 0.1,
        "c": 0.2,
@@ -11670,7 +11670,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.339285714
+       "effect": 0.338014981
       }
      }
     },
@@ -11712,7 +11712,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.341165414,
+       "effect": 0.33988764,
        "a": 0.25,
        "b": 0.0,
        "c": 1.0,
@@ -11779,7 +11779,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.343045113,
+       "effect": 0.3417603,
        "a": 0.25,
        "b": 1.0,
        "c": 1.0
@@ -11841,7 +11841,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.344924812,
+       "effect": 0.343632959,
        "a": 0.9,
        "b": 0.5,
        "c": 0.74,
@@ -11938,7 +11938,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.346804511,
+       "effect": 0.345505618,
        "a": 1.0,
        "b": 1.0
       }
@@ -11995,7 +11995,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.348684211,
+       "effect": 0.347378277,
        "a": 0.5,
        "b": 0.5,
        "c": 0.25,
@@ -12077,7 +12077,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.35056391,
+       "effect": 0.349250936,
        "a": 0.5,
        "b": 0.5,
        "c": 0.25,
@@ -12144,7 +12144,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.352443609
+       "effect": 0.351123596
       }
      }
     },
@@ -12186,7 +12186,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.354323308,
+       "effect": 0.352996255,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -12248,7 +12248,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.356203008,
+       "effect": 0.354868914,
        "a": 0.9,
        "b": 0.5,
        "c": 0.74,
@@ -12345,7 +12345,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.358082707,
+       "effect": 0.356741573,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -12407,7 +12407,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.359962406,
+       "effect": 0.358614232,
        "a": 0.25
       }
      }
@@ -12459,7 +12459,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.361842105,
+       "effect": 0.360486891,
        "a": 0.5,
        "b": 0.5,
        "c": 0.0,
@@ -12526,7 +12526,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.363721805,
+       "effect": 0.362359551,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -12593,7 +12593,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.365601504,
+       "effect": 0.36423221,
        "a": 0.75,
        "b": 0.382,
        "c": 0.618,
@@ -12660,7 +12660,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.367481203,
+       "effect": 0.366104869,
        "a": 0.5
       }
      }
@@ -12712,7 +12712,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.369360902,
+       "effect": 0.367977528,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -12779,7 +12779,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.371240602,
+       "effect": 0.369850187,
        "a": 0.1,
        "b": 1.0,
        "c": 0.0,
@@ -12851,7 +12851,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.373120301,
+       "effect": 0.371722846,
        "a": 0.5
       }
      }
@@ -12903,7 +12903,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.375,
+       "effect": 0.373595506,
        "a": 1.0,
        "b": 0.3333,
        "c": 0.3333,
@@ -12945,8 +12945,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#391C31",
-    "accent": "#FF8CDF",
+    "face": "#3D1A33",
+    "accent": "#FF8CDE",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -12970,7 +12970,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.376879699,
+       "effect": 0.375468165,
        "a": 0.0,
        "b": 0.5,
        "c": 1.0,
@@ -13042,7 +13042,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.378759398,
+       "effect": 0.377340824,
        "a": 0.5,
        "b": 0.5
       }
@@ -13099,7 +13099,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.380639098,
+       "effect": 0.379213483,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5,
@@ -13191,7 +13191,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.382518797,
+       "effect": 0.381086142,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5,
@@ -13283,7 +13283,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.384398496,
+       "effect": 0.382958801,
        "a": 0.5,
        "b": 0.0,
        "c": 1.0,
@@ -13350,7 +13350,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.386278195,
+       "effect": 0.384831461,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -13437,7 +13437,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.388157895,
+       "effect": 0.38670412,
        "a": 0.0,
        "b": 0.75,
        "c": 0.5
@@ -13499,7 +13499,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.390037594,
+       "effect": 0.388576779,
        "a": 0.25,
        "b": 1.0,
        "c": 0.16,
@@ -13566,7 +13566,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.391917293,
+       "effect": 0.390449438,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -13638,7 +13638,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.393796992,
+       "effect": 0.392322097,
        "a": 0.6,
        "b": 0.5
       }
@@ -13695,7 +13695,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.395676692,
+       "effect": 0.394194757,
        "a": 0.25
       }
      }
@@ -13747,7 +13747,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.397556391,
+       "effect": 0.396067416,
        "a": 0.0
       }
      }
@@ -13799,7 +13799,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.39943609,
+       "effect": 0.397940075,
        "a": 0.0
       }
      }
@@ -13851,7 +13851,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.401315789,
+       "effect": 0.399812734,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -13923,7 +13923,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.403195489,
+       "effect": 0.401685393,
        "a": 1.0,
        "b": 0.0,
        "c": 0.5,
@@ -13990,7 +13990,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.405075188
+       "effect": 0.403558052
       }
      }
     },
@@ -14032,7 +14032,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.406954887,
+       "effect": 0.405430712,
        "a": 0.5,
        "b": 0.5,
        "c": 0.8,
@@ -14074,7 +14074,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#301D11",
+    "face": "#35251A",
     "accent": "#FFBA8C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
@@ -14099,7 +14099,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.408834586,
+       "effect": 0.407303371,
        "a": 0.25
       }
      }
@@ -14151,7 +14151,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.410714286,
+       "effect": 0.40917603,
        "a": 0.25,
        "b": 0.0,
        "c": 1.0
@@ -14213,7 +14213,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.412593985,
+       "effect": 0.411048689,
        "a": 0.25
       }
      }
@@ -14265,7 +14265,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.414473684,
+       "effect": 0.412921348,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -14327,7 +14327,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.416353383,
+       "effect": 0.414794007,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -14399,7 +14399,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.418233083,
+       "effect": 0.416666667,
        "a": 0.25,
        "b": 0.5,
        "c": 1.0,
@@ -14466,7 +14466,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.420112782,
+       "effect": 0.418539326,
        "a": 0.1,
        "b": 0.25,
        "c": 0.5,
@@ -14538,7 +14538,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.421992481,
+       "effect": 0.420411985,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -14610,7 +14610,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.42387218,
+       "effect": 0.422284644,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -14682,7 +14682,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.42575188,
+       "effect": 0.424157303,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -14749,7 +14749,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.427631579,
+       "effect": 0.426029963,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -14826,7 +14826,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.429511278,
+       "effect": 0.427902622,
        "a": 0.0,
        "b": 1.0
       }
@@ -14883,7 +14883,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.431390977,
+       "effect": 0.429775281,
        "a": 0.5,
        "b": 1.0,
        "c": 0.25,
@@ -14955,7 +14955,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.433270677,
+       "effect": 0.43164794,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -15027,7 +15027,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.435150376,
+       "effect": 0.433520599,
        "a": 0.5
       }
      }
@@ -15079,7 +15079,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.437030075,
+       "effect": 0.435393258,
        "a": 0.5,
        "b": 0.5,
        "c": 0.0
@@ -15141,7 +15141,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.438909774,
+       "effect": 0.437265918,
        "a": 0.5,
        "b": 0.5,
        "c": 0.8,
@@ -15183,8 +15183,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#3D271A",
-    "accent": "#FFB88C",
+    "face": "#301D11",
+    "accent": "#FFB98C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -15208,7 +15208,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.440789474
+       "effect": 0.439138577
       }
      }
     },
@@ -15250,7 +15250,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.442669173,
+       "effect": 0.441011236,
        "a": 0.25,
        "b": 1.0
       }
@@ -15307,7 +15307,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.444548872
+       "effect": 0.442883895
       }
      }
     },
@@ -15349,7 +15349,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.446428571,
+       "effect": 0.444756554,
        "a": 0.25,
        "b": 0.0,
        "c": 0.0,
@@ -15421,7 +15421,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.448308271,
+       "effect": 0.446629213,
        "a": 0.5,
        "b": 0.5
       }
@@ -15478,7 +15478,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.45018797,
+       "effect": 0.448501873,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5,
@@ -15550,7 +15550,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.452067669
+       "effect": 0.450374532
       }
      }
     },
@@ -15592,7 +15592,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.453947368,
+       "effect": 0.452247191,
        "a": 0.0,
        "b": 0.0,
        "c": 0.25
@@ -15654,7 +15654,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.455827068,
+       "effect": 0.45411985,
        "a": 0.25,
        "b": 0.5,
        "c": 1.0
@@ -15716,7 +15716,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.457706767,
+       "effect": 0.455992509,
        "a": 0.25,
        "b": 0.0,
        "c": 0.25,
@@ -15783,7 +15783,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.459586466,
+       "effect": 0.457865169,
        "a": 0.5,
        "b": 0.0,
        "c": 0.5,
@@ -15880,7 +15880,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.461466165,
+       "effect": 0.459737828,
        "a": 0.75,
        "b": 0.5,
        "c": 1.0,
@@ -15952,7 +15952,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.463345865,
+       "effect": 0.461610487,
        "a": 0.75,
        "b": 0.5,
        "c": 1.0,
@@ -16024,7 +16024,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.465225564,
+       "effect": 0.463483146,
        "a": 0.421,
        "b": 0.5
       }
@@ -16081,7 +16081,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.467105263,
+       "effect": 0.465355805,
        "a": 0.2,
        "b": 0.2
       }
@@ -16138,7 +16138,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.468984962,
+       "effect": 0.467228464,
        "a": 0.25,
        "b": 0.25
       }
@@ -16195,7 +16195,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.470864662,
+       "effect": 0.469101124,
        "a": 0.5,
        "b": 0.25,
        "c": 0.5
@@ -16257,7 +16257,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.472744361
+       "effect": 0.470973783
       }
      }
     },
@@ -16299,7 +16299,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.47462406,
+       "effect": 0.472846442,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -16366,7 +16366,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.476503759
+       "effect": 0.474719101
       }
      }
     },
@@ -16408,7 +16408,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.478383459,
+       "effect": 0.47659176,
        "a": 0.5
       }
      }
@@ -16460,7 +16460,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.480263158,
+       "effect": 0.478464419,
        "a": 1.0,
        "b": 0.0,
        "c": 0.5,
@@ -16527,7 +16527,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.482142857,
+       "effect": 0.480337079,
        "a": 1.0,
        "b": 0.5,
        "c": 0.0,
@@ -16604,7 +16604,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.484022556,
+       "effect": 0.482209738,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -16666,7 +16666,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.485902256
+       "effect": 0.484082397
       }
      }
     },
@@ -16708,7 +16708,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.487781955
+       "effect": 0.485955056
       }
      }
     },
@@ -16750,7 +16750,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.489661654,
+       "effect": 0.487827715,
        "a": 0.5,
        "b": 0.5623,
        "c": 0.5623,
@@ -16832,7 +16832,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.491541353,
+       "effect": 0.489700375,
        "a": 0.5,
        "b": 0.5623,
        "c": 0.5
@@ -16894,7 +16894,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.493421053,
+       "effect": 0.491573034,
        "a": 0.5,
        "b": 0.5623,
        "c": 0.5
@@ -16956,7 +16956,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.495300752,
+       "effect": 0.493445693,
        "a": 0.75,
        "b": 0.0,
        "c": 1.0
@@ -17018,7 +17018,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.497180451,
+       "effect": 0.495318352,
        "a": 0.75,
        "b": 0.0,
        "c": 0.0,
@@ -17085,7 +17085,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.49906015,
+       "effect": 0.497191011,
        "a": 0.5,
        "b": 0.0
       }
@@ -17142,7 +17142,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.50093985,
+       "effect": 0.49906367,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -17219,7 +17219,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.502819549,
+       "effect": 0.50093633,
        "a": 0.5,
        "b": 1.0
       }
@@ -17276,7 +17276,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.504699248,
+       "effect": 0.502808989,
        "a": 0.5,
        "b": 1.0,
        "c": 0.5,
@@ -17353,7 +17353,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.506578947,
+       "effect": 0.504681648,
        "a": 1.0
       }
      }
@@ -17405,7 +17405,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.508458647,
+       "effect": 0.506554307,
        "a": 1.0
       }
      }
@@ -17457,7 +17457,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.510338346,
+       "effect": 0.508426966,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0,
@@ -17529,7 +17529,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.512218045,
+       "effect": 0.510299625,
        "a": 0.5,
        "b": 1.0,
        "c": 0.5,
@@ -17606,7 +17606,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.514097744,
+       "effect": 0.512172285,
        "a": 0.5,
        "b": 0.5,
        "c": 0.24,
@@ -17683,7 +17683,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.515977444,
+       "effect": 0.514044944,
        "a": 1.0,
        "b": 0.5,
        "c": 0.0,
@@ -17755,7 +17755,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.517857143,
+       "effect": 0.515917603,
        "a": 0.5,
        "b": 1.0,
        "c": 0.5,
@@ -17832,7 +17832,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.519736842,
+       "effect": 0.517790262,
        "a": 0.5,
        "b": 1.0,
        "c": 0.5
@@ -17894,7 +17894,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.521616541,
+       "effect": 0.519662921,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0,
@@ -17966,7 +17966,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.523496241,
+       "effect": 0.521535581,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -18043,7 +18043,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.52537594,
+       "effect": 0.52340824,
        "a": 1.0,
        "b": 0.5,
        "c": 1.0,
@@ -18115,7 +18115,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.527255639,
+       "effect": 0.525280899,
        "a": 1.0,
        "b": 0.5,
        "c": 1.0,
@@ -18187,7 +18187,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.529135338,
+       "effect": 0.527153558,
        "a": 1.0,
        "b": 0.5,
        "c": 1.0,
@@ -18259,7 +18259,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.531015038,
+       "effect": 0.529026217,
        "a": 1.0,
        "b": 0.5,
        "c": 1.0,
@@ -18331,7 +18331,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.532894737,
+       "effect": 0.530898876,
        "a": 1.0,
        "b": 0.5,
        "c": 1.0,
@@ -18403,7 +18403,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.534774436,
+       "effect": 0.532771536,
        "a": 1.0,
        "b": 0.5,
        "c": 1.0,
@@ -18475,7 +18475,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.536654135,
+       "effect": 0.534644195,
        "a": 0.5,
        "b": 1.0,
        "c": 1.0,
@@ -18542,7 +18542,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.538533835,
+       "effect": 0.536516854,
        "a": 0.5,
        "b": 0.75,
        "c": 1.0,
@@ -18614,7 +18614,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.540413534,
+       "effect": 0.538389513,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -18691,7 +18691,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.542293233,
+       "effect": 0.540262172,
        "a": 0.5,
        "b": 0.5,
        "c": 0.25,
@@ -18768,7 +18768,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.544172932,
+       "effect": 0.542134831,
        "a": 0.5,
        "b": 0.5,
        "c": 0.8,
@@ -18810,8 +18810,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#35251A",
-    "accent": "#FFBB8C",
+    "face": "#392618",
+    "accent": "#FFBC8C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -18835,7 +18835,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.546052632
+       "effect": 0.544007491
       }
      }
     },
@@ -18877,7 +18877,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.547932331,
+       "effect": 0.54588015,
        "a": 0.5,
        "b": 0.5,
        "c": 0.8,
@@ -18919,7 +18919,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#302318",
+    "face": "#352416",
     "accent": "#FFC08C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
@@ -18944,7 +18944,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.54981203,
+       "effect": 0.547752809,
        "a": 0.5,
        "b": 0.25,
        "c": 0.192,
@@ -19016,7 +19016,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.551691729,
+       "effect": 0.549625468,
        "a": 0.445,
        "b": 1.0,
        "c": 1.0
@@ -19078,7 +19078,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.553571429,
+       "effect": 0.551498127,
        "a": 0.0,
        "b": 0.75,
        "c": 1.0
@@ -19140,7 +19140,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.555451128,
+       "effect": 0.553370787,
        "a": 0.75,
        "b": 0.5,
        "c": 1.0
@@ -19202,7 +19202,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.557330827,
+       "effect": 0.555243446,
        "a": 0.0,
        "b": 0.5,
        "c": 0.25,
@@ -19269,7 +19269,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.559210526
+       "effect": 0.557116105
       }
      }
     },
@@ -19311,7 +19311,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.561090226,
+       "effect": 0.558988764,
        "a": 0.0
       }
      }
@@ -19363,7 +19363,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.562969925,
+       "effect": 0.560861423,
        "a": 0.0,
        "b": 0.0
       }
@@ -19420,7 +19420,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.564849624,
+       "effect": 0.562734082,
        "a": 0.0
       }
      }
@@ -19472,7 +19472,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.566729323,
+       "effect": 0.564606742,
        "a": 0.7,
        "b": 0.3333,
        "c": 0.3333,
@@ -19514,7 +19514,7 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#3D152F",
+    "face": "#301828",
     "accent": "#FF8CD6",
     "pattern": "bars",
     "tagline": "TONE COLOR"
@@ -19539,7 +19539,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.568609023,
+       "effect": 0.566479401,
        "a": 0.1,
        "b": 0.5,
        "c": 0.5,
@@ -19611,7 +19611,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.570488722,
+       "effect": 0.56835206,
        "a": 0.1,
        "b": 1.0
       }
@@ -19668,7 +19668,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.572368421,
+       "effect": 0.570224719,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5,
@@ -19745,7 +19745,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.57424812,
+       "effect": 0.572097378,
        "a": 0.0,
        "b": 0.0,
        "c": 0.5,
@@ -19827,7 +19827,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.57612782,
+       "effect": 0.573970037,
        "a": 1.0,
        "b": 0.0,
        "c": 0.0,
@@ -19909,7 +19909,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.578007519,
+       "effect": 0.575842697,
        "a": 0.25,
        "b": 0.75,
        "c": 1.0,
@@ -19976,7 +19976,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.579887218,
+       "effect": 0.577715356,
        "a": 0.5,
        "b": 0.5,
        "c": 0.8,
@@ -20018,8 +20018,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#352416",
-    "accent": "#FFC18C",
+    "face": "#392514",
+    "accent": "#FFC28C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -20043,7 +20043,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.581766917,
+       "effect": 0.579588015,
        "a": 0.5
       }
      }
@@ -20095,7 +20095,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.583646617,
+       "effect": 0.581460674,
        "a": 0.5
       }
      }
@@ -20147,7 +20147,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.585526316,
+       "effect": 0.583333333,
        "a": 0.5
       }
      }
@@ -20199,7 +20199,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.587406015,
+       "effect": 0.585205993,
        "a": 0.5
       }
      }
@@ -20251,7 +20251,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.589285714,
+       "effect": 0.587078652,
        "a": 0.5
       }
      }
@@ -20303,7 +20303,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.591165414,
+       "effect": 0.588951311,
        "a": 0.25
       }
      }
@@ -20355,7 +20355,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.593045113,
+       "effect": 0.59082397,
        "a": 0.0
       }
      }
@@ -20407,7 +20407,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.594924812,
+       "effect": 0.592696629,
        "a": 0.5,
        "b": 0.0,
        "c": 0.0,
@@ -20499,7 +20499,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.596804511,
+       "effect": 0.594569288,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -20571,7 +20571,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.598684211,
+       "effect": 0.596441948,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -20643,7 +20643,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.60056391
+       "effect": 0.598314607
       }
      }
     },
@@ -20685,7 +20685,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.602443609,
+       "effect": 0.600187266,
        "a": 0.25,
        "b": 1.0
       }
@@ -20742,7 +20742,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.604323308,
+       "effect": 0.602059925,
        "a": 0.74,
        "b": 0.3333,
        "c": 0.3333,
@@ -20784,8 +20784,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#35122C",
-    "accent": "#FF8CE0",
+    "face": "#391C31",
+    "accent": "#FF8CDF",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -20809,7 +20809,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.606203008,
+       "effect": 0.603932584,
        "a": 0.0,
        "b": 1.0
       }
@@ -20866,7 +20866,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.608082707,
+       "effect": 0.605805243,
        "a": 0.04,
        "b": 0.0
       }
@@ -20923,7 +20923,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.609962406,
+       "effect": 0.607677903,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -21000,7 +21000,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.611842105,
+       "effect": 0.609550562,
        "a": 0.3,
        "b": 0.5,
        "c": 0.5,
@@ -21077,7 +21077,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.613721805
+       "effect": 0.611423221
       }
      }
     },
@@ -21119,7 +21119,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.615601504,
+       "effect": 0.61329588,
        "a": 0.5,
        "b": 0.75
       }
@@ -21176,7 +21176,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.617481203,
+       "effect": 0.615168539,
        "a": 0.25,
        "b": 0.966,
        "c": 0.966,
@@ -21248,7 +21248,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.619360902,
+       "effect": 0.617041199,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -21325,7 +21325,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.621240602,
+       "effect": 0.618913858,
        "a": 0.25,
        "b": 0.5,
        "c": 1.0
@@ -21387,7 +21387,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.623120301,
+       "effect": 0.620786517,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -21494,7 +21494,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.625,
+       "effect": 0.622659176,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5,
@@ -21591,7 +21591,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.626879699,
+       "effect": 0.624531835,
        "a": 0.5,
        "b": 0.75,
        "c": 0.5,
@@ -21688,7 +21688,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.628759398,
+       "effect": 0.626404494,
        "a": 0.5,
        "b": 0.75
       }
@@ -21745,7 +21745,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.630639098,
+       "effect": 0.628277154,
        "a": 0.5,
        "b": 0.75
       }
@@ -21802,7 +21802,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.632518797,
+       "effect": 0.630149813,
        "a": 0.75,
        "b": 1.0
       }
@@ -21859,7 +21859,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.634398496,
+       "effect": 0.632022472,
        "a": 0.75,
        "b": 1.0
       }
@@ -21916,7 +21916,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.636278195
+       "effect": 0.633895131
       }
      }
     },
@@ -21958,7 +21958,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.638157895,
+       "effect": 0.63576779,
        "a": 0.75,
        "b": 0.5,
        "c": 1.0
@@ -22020,7 +22020,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.640037594,
+       "effect": 0.637640449,
        "a": 0.75,
        "b": 0.5,
        "c": 0.5,
@@ -22087,7 +22087,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.641917293,
+       "effect": 0.639513109,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -22164,7 +22164,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.643796992,
+       "effect": 0.641385768,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -22231,7 +22231,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.645676692,
+       "effect": 0.643258427,
        "a": 0.25,
        "b": 1.0
       }
@@ -22288,7 +22288,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.647556391,
+       "effect": 0.645131086,
        "a": 1.0,
        "b": 0.0,
        "c": 0.5,
@@ -22365,7 +22365,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.64943609,
+       "effect": 0.647003745,
        "a": 0.0,
        "b": 0.0,
        "c": 0.25,
@@ -22442,7 +22442,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.651315789,
+       "effect": 0.648876404,
        "a": 0.25
       }
      }
@@ -22494,7 +22494,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.653195489,
+       "effect": 0.650749064,
        "a": 0.0,
        "b": 0.5,
        "c": 0.0,
@@ -22561,7 +22561,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.655075188,
+       "effect": 0.652621723,
        "a": 0.0,
        "b": 0.0,
        "c": 1.0
@@ -22623,7 +22623,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.656954887,
+       "effect": 0.654494382,
        "a": 0.0,
        "b": 0.66,
        "c": 1.0
@@ -22685,7 +22685,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.658834586,
+       "effect": 0.656367041,
        "a": 0.5,
        "b": 1.0
       }
@@ -22742,7 +22742,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.660714286,
+       "effect": 0.6582397,
        "a": 0.5
       }
      }
@@ -22794,7 +22794,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.662593985,
+       "effect": 0.66011236,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5
@@ -22856,7 +22856,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.664473684,
+       "effect": 0.661985019,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -22928,10 +22928,107 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#351F12",
-    "accent": "#FFB58C",
+    "face": "#39271C",
+    "accent": "#FFB68C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
+   },
+   "pad_knobs": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "kind": "rack_module",
+   "type": "builtin.aw.pointydeluxe2",
+   "title": "POINTYDELUXE2",
+   "group": "Airwindows",
+   "kinds": [
+    "Effects"
+   ],
+   "blurb": "An Airwindows effect.",
+   "sound": {
+    "kind": "composite",
+    "modules": {
+     "fx": {
+      "type": "builtin.airwindows",
+      "knobs": {
+       "effect": 0.663857678,
+       "a": 0.5,
+       "b": 0.5,
+       "c": 0.5,
+       "d": 0.5,
+       "e": 0.5,
+       "f": 0.5,
+       "g": 0.5,
+       "h": 0.5,
+       "i": 0.5,
+       "j": 0.5
+      }
+     }
+    },
+    "cables": [],
+    "ins": {
+     "l": [
+      "fx.l"
+     ],
+     "r": [
+      "fx.r"
+     ]
+    },
+    "outs": {
+     "l": "fx.l",
+     "r": "fx.r"
+    },
+    "knobs": {
+     "a": {
+      "to": "fx.a",
+      "label": "TOP"
+     },
+     "b": {
+      "to": "fx.b",
+      "label": "FIZZ"
+     },
+     "c": {
+      "to": "fx.c",
+      "label": "PICK"
+     },
+     "d": {
+      "to": "fx.d",
+      "label": "SATAN"
+     },
+     "e": {
+      "to": "fx.e",
+      "label": "DANGER"
+     },
+     "f": {
+      "to": "fx.f",
+      "label": "CRTICAL"
+     },
+     "g": {
+      "to": "fx.g",
+      "label": "H MEAT"
+     },
+     "h": {
+      "to": "fx.h",
+      "label": "L MEAT"
+     },
+     "i": {
+      "to": "fx.i",
+      "label": "SWING"
+     },
+     "j": {
+      "to": "fx.j",
+      "label": "BOTTOM"
+     }
+    },
+    "meter_from": "fx"
+   },
+   "skin": {
+    "face": "#143934",
+    "accent": "#8CFFF0",
+    "pattern": "checker",
+    "tagline": "EFFECTS"
    },
    "pad_knobs": [
     "a",
@@ -22953,7 +23050,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.666353383,
+       "effect": 0.665730337,
        "a": 0.6,
        "b": 0.5,
        "c": 0.8,
@@ -23025,8 +23122,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#301E15",
-    "accent": "#FFB38C",
+    "face": "#351E12",
+    "accent": "#FFB58C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    },
@@ -23050,7 +23147,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.668233083,
+       "effect": 0.667602996,
        "a": 0.25,
        "b": 1.0,
        "c": 1.0
@@ -23112,7 +23209,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.670112782,
+       "effect": 0.669475655,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -23184,7 +23281,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.671992481,
+       "effect": 0.671348315,
        "a": 0.75,
        "b": 0.5,
        "c": 0.5,
@@ -23271,7 +23368,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.67387218,
+       "effect": 0.673220974,
        "a": 0.75,
        "b": 0.3
       }
@@ -23328,7 +23425,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.67575188,
+       "effect": 0.675093633,
        "a": 0.3,
        "b": 0.25
       }
@@ -23385,7 +23482,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.677631579,
+       "effect": 0.676966292,
        "a": 0.7,
        "b": 0.3333,
        "c": 0.3333,
@@ -23427,8 +23524,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#39182E",
-    "accent": "#FF8CD8",
+    "face": "#3D152F",
+    "accent": "#FF8CD7",
     "pattern": "bars",
     "tagline": "TONE COLOR"
    },
@@ -23452,7 +23549,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.679511278,
+       "effect": 0.678838951,
        "a": 0.25,
        "b": 0.5,
        "c": 0.75,
@@ -23524,7 +23621,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.681390977,
+       "effect": 0.68071161,
        "a": 0.25,
        "b": 0.2,
        "c": 1.0,
@@ -23591,7 +23688,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.683270677,
+       "effect": 0.68258427,
        "a": 0.0,
        "b": 0.25,
        "c": 1.0,
@@ -23668,7 +23765,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.685150376,
+       "effect": 0.684456929,
        "a": 0.0,
        "b": 1.0
       }
@@ -23725,7 +23822,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.687030075,
+       "effect": 0.686329588,
        "a": 1.0,
        "b": 0.5,
        "c": 0.0
@@ -23787,7 +23884,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.688909774,
+       "effect": 0.688202247,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -23859,6 +23956,103 @@
     "meter_from": "fx"
    },
    "skin": {
+    "face": "#351F16",
+    "accent": "#FFAF8C",
+    "pattern": "bars",
+    "tagline": "AMP SIMS"
+   },
+   "pad_knobs": [
+    "a",
+    "b"
+   ]
+  },
+  {
+   "kind": "rack_module",
+   "type": "builtin.aw.punchydeluxe2",
+   "title": "PUNCHYDELUXE2",
+   "group": "Airwindows",
+   "kinds": [
+    "Amp Sims"
+   ],
+   "blurb": "PunchyDeluxe2 is more useable PunchyDeluxe.",
+   "sound": {
+    "kind": "composite",
+    "modules": {
+     "fx": {
+      "type": "builtin.airwindows",
+      "knobs": {
+       "effect": 0.690074906,
+       "a": 0.5,
+       "b": 0.5,
+       "c": 0.5,
+       "d": 0.5,
+       "e": 0.5,
+       "f": 0.5,
+       "g": 0.5,
+       "h": 0.5,
+       "i": 0.5,
+       "j": 0.5
+      }
+     }
+    },
+    "cables": [],
+    "ins": {
+     "l": [
+      "fx.l"
+     ],
+     "r": [
+      "fx.r"
+     ]
+    },
+    "outs": {
+     "l": "fx.l",
+     "r": "fx.r"
+    },
+    "knobs": {
+     "a": {
+      "to": "fx.a",
+      "label": "TOP"
+     },
+     "b": {
+      "to": "fx.b",
+      "label": "FIZZ"
+     },
+     "c": {
+      "to": "fx.c",
+      "label": "PICK"
+     },
+     "d": {
+      "to": "fx.d",
+      "label": "SATAN"
+     },
+     "e": {
+      "to": "fx.e",
+      "label": "DANGER"
+     },
+     "f": {
+      "to": "fx.f",
+      "label": "CRTICAL"
+     },
+     "g": {
+      "to": "fx.g",
+      "label": "H MEAT"
+     },
+     "h": {
+      "to": "fx.h",
+      "label": "L MEAT"
+     },
+     "i": {
+      "to": "fx.i",
+      "label": "SWING"
+     },
+     "j": {
+      "to": "fx.j",
+      "label": "BOTTOM"
+     }
+    },
+    "meter_from": "fx"
+   },
+   "skin": {
     "face": "#301F18",
     "accent": "#FFAD8C",
     "pattern": "bars",
@@ -23884,7 +24078,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.690789474,
+       "effect": 0.691947566,
        "a": 0.7,
        "b": 0.1,
        "c": 0.8,
@@ -23956,8 +24150,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#1A3D37",
-    "accent": "#8CFFE9",
+    "face": "#1A3530",
+    "accent": "#8CFFEC",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -23981,7 +24175,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.692669173,
+       "effect": 0.693820225,
        "a": 1.0,
        "b": 0.0,
        "c": 1.0
@@ -24043,7 +24237,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.694548872
+       "effect": 0.695692884
       }
      }
     },
@@ -24085,7 +24279,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.696428571
+       "effect": 0.697565543
       }
      }
     },
@@ -24127,7 +24321,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.698308271
+       "effect": 0.699438202
       }
      }
     },
@@ -24169,7 +24363,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.70018797
+       "effect": 0.701310861
       }
      }
     },
@@ -24211,7 +24405,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.702067669,
+       "effect": 0.703183521,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -24248,8 +24442,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#163531",
-    "accent": "#8CFFEF",
+    "face": "#1F3D39",
+    "accent": "#8CFFF0",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -24273,7 +24467,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.703947368,
+       "effect": 0.70505618,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -24310,8 +24504,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#143934",
-    "accent": "#8CFFF0",
+    "face": "#15302D",
+    "accent": "#8CFFF1",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -24335,7 +24529,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.705827068
+       "effect": 0.706928839
       }
      }
     },
@@ -24377,7 +24571,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.707706767
+       "effect": 0.708801498
       }
      }
     },
@@ -24419,7 +24613,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.709586466,
+       "effect": 0.710674157,
        "a": 0.0
       }
      }
@@ -24471,7 +24665,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.711466165,
+       "effect": 0.712546816,
        "a": 0.5,
        "b": 0.25,
        "c": 0.5,
@@ -24538,7 +24732,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.713345865,
+       "effect": 0.714419476,
        "a": 1.0,
        "b": 1.0,
        "c": 0.0,
@@ -24610,7 +24804,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.715225564,
+       "effect": 0.716292135,
        "a": 0.5,
        "b": 0.75
       }
@@ -24667,7 +24861,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.717105263,
+       "effect": 0.718164794,
        "a": 0.5,
        "b": 0.75
       }
@@ -24724,7 +24918,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.718984962,
+       "effect": 0.720037453,
        "a": 0.1,
        "b": 0.75
       }
@@ -24781,7 +24975,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.720864662,
+       "effect": 0.721910112,
        "a": 0.0,
        "b": 0.0,
        "c": 1.0,
@@ -24848,7 +25042,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.722744361,
+       "effect": 0.723782772,
        "a": 0.0
       }
      }
@@ -24900,7 +25094,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.72462406,
+       "effect": 0.725655431,
        "a": 0.0,
        "b": 0.0
       }
@@ -24957,7 +25151,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.726503759,
+       "effect": 0.72752809,
        "a": 0.0
       }
      }
@@ -25009,7 +25203,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.728383459,
+       "effect": 0.729400749,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -25071,7 +25265,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.730263158,
+       "effect": 0.731273408,
        "a": 1.0,
        "b": 0.0
       }
@@ -25128,7 +25322,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.732142857,
+       "effect": 0.733146067,
        "a": 1.0,
        "b": 0.0
       }
@@ -25185,7 +25379,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.734022556
+       "effect": 0.735018727
       }
      }
     },
@@ -25227,7 +25421,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.735902256,
+       "effect": 0.736891386,
        "a": 0.75,
        "b": 1.0,
        "c": 1.0
@@ -25289,7 +25483,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.737781955,
+       "effect": 0.738764045,
        "a": 0.0,
        "b": 0.0,
        "c": 0.0,
@@ -25381,7 +25575,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.739661654,
+       "effect": 0.740636704,
        "a": 0.5,
        "b": 0.5
       }
@@ -25438,7 +25632,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.741541353,
+       "effect": 0.742509363,
        "a": 0.5
       }
      }
@@ -25490,7 +25684,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.743421053,
+       "effect": 0.744382022,
        "a": 0.5,
        "b": 0.5
       }
@@ -25547,7 +25741,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.745300752,
+       "effect": 0.746254682,
        "a": 0.0,
        "b": 0.0
       }
@@ -25604,7 +25798,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.747180451
+       "effect": 0.748127341
       }
      }
     },
@@ -25646,7 +25840,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.74906015,
+       "effect": 0.75,
        "a": 0.5,
        "b": 0.5,
        "c": 0.0,
@@ -25713,7 +25907,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.75093985,
+       "effect": 0.751872659,
        "a": 0.25,
        "b": 0.0,
        "c": 0.0,
@@ -25780,7 +25974,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.752819549,
+       "effect": 0.753745318,
        "a": 0.0,
        "b": 0.25
       }
@@ -25837,7 +26031,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.754699248,
+       "effect": 0.755617978,
        "a": 0.5,
        "b": 1.0
       }
@@ -25894,7 +26088,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.756578947,
+       "effect": 0.757490637,
        "a": 0.0
       }
      }
@@ -25946,7 +26140,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.758458647,
+       "effect": 0.759363296,
        "a": 0.25
       }
      }
@@ -25998,7 +26192,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.760338346,
+       "effect": 0.761235955,
        "a": 0.75
       }
      }
@@ -26050,7 +26244,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.762218045,
+       "effect": 0.763108614,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5
@@ -26112,7 +26306,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.764097744,
+       "effect": 0.764981273,
        "a": 0.5
       }
      }
@@ -26164,7 +26358,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.765977444,
+       "effect": 0.766853933,
        "a": 0.5,
        "b": 0.0,
        "c": 0.0,
@@ -26231,7 +26425,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.767857143,
+       "effect": 0.768726592,
        "a": 0.5
       }
      }
@@ -26283,7 +26477,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.769736842,
+       "effect": 0.770599251,
        "a": 0.5
       }
      }
@@ -26335,7 +26529,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.771616541,
+       "effect": 0.77247191,
        "a": 0.5
       }
      }
@@ -26387,7 +26581,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.773496241,
+       "effect": 0.774344569,
        "a": 0.5
       }
      }
@@ -26439,7 +26633,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.77537594
+       "effect": 0.776217228
       }
      }
     },
@@ -26481,7 +26675,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.777255639,
+       "effect": 0.778089888,
        "a": 0.5,
        "b": 0.75
       }
@@ -26538,7 +26732,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.779135338,
+       "effect": 0.779962547,
        "a": 0.0,
        "b": 0.75,
        "c": 1.0
@@ -26600,7 +26794,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.781015038,
+       "effect": 0.781835206,
        "a": 0.25,
        "b": 0.5,
        "c": 0.5,
@@ -26672,7 +26866,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.782894737,
+       "effect": 0.783707865,
        "a": 0.5,
        "b": 0.25,
        "c": 0.5,
@@ -26759,7 +26953,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.784774436,
+       "effect": 0.785580524,
        "a": 0.5,
        "b": 0.25,
        "c": 0.5
@@ -26821,7 +27015,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.786654135,
+       "effect": 0.787453184,
        "a": 0.2,
        "b": 0.2,
        "c": 0.2,
@@ -26908,7 +27102,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.788533835,
+       "effect": 0.789325843,
        "a": 0.2,
        "b": 0.2,
        "c": 0.2,
@@ -27000,7 +27194,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.790413534,
+       "effect": 0.791198502,
        "a": 0.2,
        "b": 0.2,
        "c": 0.2,
@@ -27072,7 +27266,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.792293233,
+       "effect": 0.793071161,
        "a": 1.0,
        "b": 0.5,
        "c": 0.0
@@ -27134,7 +27328,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.794172932,
+       "effect": 0.79494382,
        "a": 0.5,
        "b": 0.75
       }
@@ -27191,7 +27385,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.796052632
+       "effect": 0.796816479
       }
      }
     },
@@ -27233,7 +27427,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.797932331,
+       "effect": 0.798689139,
        "a": 0.5,
        "b": 0.25,
        "c": 0.5,
@@ -27305,7 +27499,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.79981203,
+       "effect": 0.800561798,
        "a": 0.1,
        "b": 0.5,
        "c": 0.75
@@ -27342,8 +27536,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#12352D",
-    "accent": "#8CFFE7",
+    "face": "#1A3D37",
+    "accent": "#8CFFE9",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -27367,7 +27561,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.801691729,
+       "effect": 0.802434457,
        "a": 0.5,
        "b": 0.0,
        "c": 0.5,
@@ -27434,7 +27628,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.803571429,
+       "effect": 0.804307116,
        "a": 0.0,
        "b": 0.0,
        "c": 0.75,
@@ -27506,7 +27700,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.805451128,
+       "effect": 0.806179775,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0,
@@ -27578,7 +27772,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.807330827,
+       "effect": 0.808052434,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0,
@@ -27655,7 +27849,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.809210526,
+       "effect": 0.809925094,
        "a": 1.0,
        "b": 0.7,
        "c": 0.2
@@ -27717,7 +27911,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.811090226,
+       "effect": 0.811797753,
        "a": 1.0,
        "b": 0.7,
        "c": 0.2
@@ -27779,7 +27973,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.812969925,
+       "effect": 0.813670412,
        "a": 0.0,
        "b": 0.0
       }
@@ -27836,7 +28030,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.814849624,
+       "effect": 0.815543071,
        "a": 0.6,
        "b": 0.6
       }
@@ -27893,7 +28087,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.816729323,
+       "effect": 0.81741573,
        "a": 0.5,
        "b": 1.0
       }
@@ -27950,7 +28144,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.818609023,
+       "effect": 0.81928839,
        "a": 0.25,
        "b": 0.0,
        "c": 0.0
@@ -28012,7 +28206,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.820488722,
+       "effect": 0.821161049,
        "a": 0.75,
        "b": 0.5,
        "c": 0.5,
@@ -28079,7 +28273,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.822368421,
+       "effect": 0.823033708,
        "a": 0.75,
        "b": 0.5,
        "c": 0.5,
@@ -28176,7 +28370,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.82424812,
+       "effect": 0.824906367,
        "a": 0.0
       }
      }
@@ -28228,7 +28422,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.82612782
+       "effect": 0.826779026
       }
      }
     },
@@ -28270,7 +28464,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.828007519,
+       "effect": 0.828651685,
        "a": 0.5,
        "b": 0.5
       }
@@ -28327,7 +28521,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.829887218,
+       "effect": 0.830524345,
        "a": 0.5,
        "b": 1.0
       }
@@ -28384,7 +28578,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.831766917,
+       "effect": 0.832397004,
        "a": 0.5,
        "b": 0.3,
        "c": 1.0
@@ -28446,7 +28640,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.833646617,
+       "effect": 0.834269663,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -28508,7 +28702,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.835526316,
+       "effect": 0.836142322,
        "a": 1.0
       }
      }
@@ -28560,7 +28754,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.837406015,
+       "effect": 0.838014981,
        "a": 0.0,
        "b": 0.25
       }
@@ -28617,7 +28811,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.839285714,
+       "effect": 0.83988764,
        "a": 0.9,
        "b": 0.5,
        "c": 1.0
@@ -28679,7 +28873,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.841165414,
+       "effect": 0.8417603,
        "a": 0.15,
        "b": 0.5,
        "c": 0.5,
@@ -28766,7 +28960,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.843045113,
+       "effect": 0.843632959,
        "a": 0.5,
        "b": 0.5
       }
@@ -28823,7 +29017,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.844924812,
+       "effect": 0.845505618,
        "a": 0.75
       }
      }
@@ -28875,7 +29069,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.846804511,
+       "effect": 0.847378277,
        "a": 0.75,
        "b": 0.0,
        "c": 0.5,
@@ -28952,7 +29146,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.848684211,
+       "effect": 0.849250936,
        "a": 1.0,
        "b": 0.0,
        "c": 0.5,
@@ -29029,7 +29223,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.85056391,
+       "effect": 0.851123596,
        "a": 0.5,
        "b": 0.75
       }
@@ -29086,7 +29280,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.852443609,
+       "effect": 0.852996255,
        "a": 0.25,
        "b": 1.0
       }
@@ -29143,7 +29337,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.854323308,
+       "effect": 0.854868914,
        "a": 1.0,
        "b": 0.0
       }
@@ -29200,7 +29394,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.856203008,
+       "effect": 0.856741573,
        "a": 0.1,
        "b": 0.75,
        "c": 1.0
@@ -29262,7 +29456,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.858082707,
+       "effect": 0.858614232,
        "a": 0.1,
        "b": 0.75,
        "c": 1.0
@@ -29324,7 +29518,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.859962406,
+       "effect": 0.860486891,
        "a": 0.1,
        "b": 0.75,
        "c": 0.5,
@@ -29366,8 +29560,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#123531",
-    "accent": "#8CFFF4",
+    "face": "#1A3D3A",
+    "accent": "#8CFFF6",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -29391,7 +29585,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.861842105,
+       "effect": 0.862359551,
        "a": 0.5,
        "b": 0.5,
        "c": 0.75
@@ -29453,7 +29647,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.863721805,
+       "effect": 0.86423221,
        "a": 0.5,
        "b": 0.5,
        "c": 0.75,
@@ -29530,7 +29724,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.865601504,
+       "effect": 0.866104869,
        "a": 0.25,
        "b": 1.0
       }
@@ -29587,7 +29781,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.867481203,
+       "effect": 0.867977528,
        "a": 0.0,
        "b": 0.0
       }
@@ -29644,7 +29838,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.869360902,
+       "effect": 0.869850187,
        "a": 0.25,
        "b": 0.0,
        "c": 0.0,
@@ -29721,7 +29915,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.871240602,
+       "effect": 0.871722846,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -29798,7 +29992,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.873120301,
+       "effect": 0.873595506,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -29895,7 +30089,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.875,
+       "effect": 0.875468165,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -29987,7 +30181,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.876879699,
+       "effect": 0.877340824,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -30079,7 +30273,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.878759398,
+       "effect": 0.879213483,
        "a": 0.2034,
        "b": 0.3424,
        "c": 0.32,
@@ -30146,7 +30340,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.880639098,
+       "effect": 0.881086142,
        "a": 0.5,
        "b": 0.75
       }
@@ -30203,7 +30397,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.882518797,
+       "effect": 0.882958801,
        "a": 0.5,
        "b": 0.75
       }
@@ -30260,7 +30454,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.884398496
+       "effect": 0.884831461
       }
      }
     },
@@ -30302,7 +30496,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.886278195,
+       "effect": 0.88670412,
        "a": 0.5,
        "b": 1.0
       }
@@ -30335,7 +30529,7 @@
    },
    "skin": {
     "face": "#15302D",
-    "accent": "#8CFFF1",
+    "accent": "#8CFFF2",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -30359,7 +30553,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.888157895,
+       "effect": 0.888576779,
        "a": 0.5,
        "b": 1.0
       }
@@ -30392,7 +30586,7 @@
    },
    "skin": {
     "face": "#1F3D39",
-    "accent": "#8CFFF0",
+    "accent": "#8CFFF1",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -30416,7 +30610,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.890037594,
+       "effect": 0.890449438,
        "a": 0.0,
        "b": 1.0
       }
@@ -30473,7 +30667,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.891917293,
+       "effect": 0.892322097,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -30535,7 +30729,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.893796992,
+       "effect": 0.894194757,
        "a": 0.0
       }
      }
@@ -30587,7 +30781,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.895676692,
+       "effect": 0.896067416,
        "a": 0.5,
        "b": 0.5
       }
@@ -30644,7 +30838,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.897556391
+       "effect": 0.897940075
       }
      }
     },
@@ -30686,7 +30880,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.89943609,
+       "effect": 0.899812734,
        "a": 1.0,
        "b": 1.0
       }
@@ -30743,7 +30937,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.901315789,
+       "effect": 0.901685393,
        "a": 1.0,
        "b": 1.0
       }
@@ -30800,7 +30994,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.903195489,
+       "effect": 0.903558052,
        "a": 0.65,
        "b": 0.75,
        "c": 0.75,
@@ -30882,7 +31076,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.905075188,
+       "effect": 0.905430712,
        "a": 0.65,
        "b": 0.75,
        "c": 0.75,
@@ -30959,7 +31153,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.906954887,
+       "effect": 0.907303371,
        "a": 0.3,
        "b": 0.0,
        "c": 0.0,
@@ -31021,8 +31215,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#143930",
-    "accent": "#8CFFE4",
+    "face": "#15302A",
+    "accent": "#8CFFE6",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -31046,7 +31240,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.908834586
+       "effect": 0.90917603
       }
      }
     },
@@ -31088,7 +31282,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.910714286
+       "effect": 0.911048689
       }
      }
     },
@@ -31130,7 +31324,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.912593985
+       "effect": 0.912921348
       }
      }
     },
@@ -31172,7 +31366,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.914473684,
+       "effect": 0.914794007,
        "a": 0.5
       }
      }
@@ -31224,7 +31418,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.916353383,
+       "effect": 0.916666667,
        "a": 0.75,
        "b": 0.0,
        "c": 0.5
@@ -31286,7 +31480,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.918233083,
+       "effect": 0.918539326,
        "a": 0.25,
        "b": 0.5,
        "c": 1.0,
@@ -31353,7 +31547,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.920112782,
+       "effect": 0.920411985,
        "a": 0.25,
        "b": 0.0,
        "c": 0.25,
@@ -31420,7 +31614,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.921992481,
+       "effect": 0.922284644,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -31487,7 +31681,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.92387218
+       "effect": 0.924157303
       }
      }
     },
@@ -31529,7 +31723,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.92575188
+       "effect": 0.926029963
       }
      }
     },
@@ -31571,7 +31765,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.927631579,
+       "effect": 0.927902622,
        "a": 0.5,
        "b": 1.0,
        "c": 1.0,
@@ -31643,7 +31837,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.929511278,
+       "effect": 0.929775281,
        "a": 0.5,
        "b": 1.0,
        "c": 1.0,
@@ -31715,7 +31909,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.931390977,
+       "effect": 0.93164794,
        "a": 0.3,
        "b": 0.0,
        "c": 0.4,
@@ -31787,7 +31981,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.933270677,
+       "effect": 0.933520599,
        "a": 0.5,
        "b": 0.75
       }
@@ -31844,7 +32038,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.935150376,
+       "effect": 0.935393258,
        "a": 0.5,
        "b": 0.0
       }
@@ -31901,7 +32095,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.937030075,
+       "effect": 0.937265918,
        "a": 1.0
       }
      }
@@ -31953,7 +32147,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.938909774,
+       "effect": 0.939138577,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0
@@ -32015,7 +32209,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.940789474,
+       "effect": 0.941011236,
        "a": 0.5,
        "b": 1.0
       }
@@ -32072,7 +32266,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.942669173,
+       "effect": 0.942883895,
        "a": 0.5,
        "b": 0.5,
        "c": 1.0
@@ -32134,7 +32328,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.944548872
+       "effect": 0.944756554
       }
      }
     },
@@ -32155,8 +32349,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#3D2715",
-    "accent": "#FFBE8C",
+    "face": "#302318",
+    "accent": "#FFBF8C",
     "pattern": "bars",
     "tagline": "AMP SIMS"
    }
@@ -32176,7 +32370,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.946428571,
+       "effect": 0.946629213,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5
@@ -32229,16 +32423,16 @@
    "title": "WOODENCHEST",
    "group": "Airwindows",
    "kinds": [
-    "Effects"
+    "Tone Color"
    ],
-   "blurb": "An Airwindows effect.",
+   "blurb": "WoodenChest is like a slightly larger reverb for converting DI to acoustic.",
    "sound": {
     "kind": "composite",
     "modules": {
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.948308271,
+       "effect": 0.948501873,
        "a": 0.0,
        "b": 0.5,
        "c": 0.5
@@ -32275,10 +32469,10 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#15302A",
-    "accent": "#8CFFE6",
-    "pattern": "checker",
-    "tagline": "EFFECTS"
+    "face": "#391431",
+    "accent": "#FF8CE5",
+    "pattern": "bars",
+    "tagline": "TONE COLOR"
    },
    "pad_knobs": [
     "a",
@@ -32300,7 +32494,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.95018797,
+       "effect": 0.950374532,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -32397,7 +32591,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.952067669,
+       "effect": 0.952247191,
        "a": 0.5,
        "b": 0.5,
        "c": 0.0,
@@ -32439,8 +32633,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#1C3933",
-    "accent": "#8CFFE8",
+    "face": "#11302B",
+    "accent": "#8CFFEB",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -32464,7 +32658,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.953947368,
+       "effect": 0.95411985,
        "a": 0.5,
        "b": 1.0,
        "c": 0.0,
@@ -32506,8 +32700,8 @@
     "meter_from": "fx"
    },
    "skin": {
-    "face": "#1A3D37",
-    "accent": "#8CFFEA",
+    "face": "#1A3531",
+    "accent": "#8CFFED",
     "pattern": "checker",
     "tagline": "EFFECTS"
    },
@@ -32531,7 +32725,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.955827068,
+       "effect": 0.955992509,
        "a": 0.5,
        "b": 1.0,
        "c": 0.0,
@@ -32598,7 +32792,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.957706767,
+       "effect": 0.957865169,
        "a": 0.5,
        "b": 0.75,
        "c": 0.0,
@@ -32665,7 +32859,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.959586466,
+       "effect": 0.959737828,
        "a": 0.5,
        "b": 0.5,
        "c": 0.5,
@@ -32737,7 +32931,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.961466165,
+       "effect": 0.961610487,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -32814,7 +33008,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.963345865,
+       "effect": 0.963483146,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -32891,7 +33085,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.965225564,
+       "effect": 0.965355805,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -32968,7 +33162,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.967105263,
+       "effect": 0.967228464,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -33045,7 +33239,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.968984962,
+       "effect": 0.969101124,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -33122,7 +33316,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.970864662,
+       "effect": 0.970973783,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -33199,7 +33393,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.972744361,
+       "effect": 0.972846442,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -33276,7 +33470,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.97462406,
+       "effect": 0.974719101,
        "a": 0.1,
        "b": 0.5,
        "c": 0.1,
@@ -33353,7 +33547,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.976503759,
+       "effect": 0.97659176,
        "a": 0.5,
        "b": 0.0,
        "c": 1.0,
@@ -33430,7 +33624,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.978383459,
+       "effect": 0.978464419,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33497,7 +33691,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.980263158,
+       "effect": 0.980337079,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33564,7 +33758,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.982142857,
+       "effect": 0.982209738,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33631,7 +33825,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.984022556,
+       "effect": 0.984082397,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33698,7 +33892,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.985902256,
+       "effect": 0.985955056,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33765,7 +33959,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.987781955,
+       "effect": 0.987827715,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33832,7 +34026,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.989661654,
+       "effect": 0.989700375,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33899,7 +34093,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.991541353,
+       "effect": 0.991573034,
        "a": 0.1,
        "b": 0.5,
        "c": 1.0,
@@ -33966,7 +34160,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.993421053,
+       "effect": 0.993445693,
        "a": 1.0
       }
      }
@@ -34018,7 +34212,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.995300752,
+       "effect": 0.995318352,
        "a": 0.1,
        "b": 1.0
       }
@@ -34075,7 +34269,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.997180451,
+       "effect": 0.997191011,
        "a": 0.1,
        "b": 0.5,
        "c": 0.5,
@@ -34147,7 +34341,7 @@
      "fx": {
       "type": "builtin.airwindows",
       "knobs": {
-       "effect": 0.99906015,
+       "effect": 0.99906367,
        "a": 0.1,
        "b": 0.5,
        "c": 0.5,
