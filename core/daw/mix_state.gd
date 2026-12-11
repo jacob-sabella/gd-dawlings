@@ -56,6 +56,8 @@ class SendState extends RefCounted:
 			return dest_track
 		if dest_name == "":
 			return -1
+		if state is MixState:
+			return (state as MixState).index_named(dest_name)
 		for index in state.track_indices():
 			if state.track(index).display_name() == dest_name:
 				return index
@@ -277,9 +279,20 @@ class TrackState extends RefCounted:
 	## goes: what SignalBeads keys "is anything soloed" on, so a frame of every cable's beads asks
 	## it once rather than once a cable.
 	static var solo_version := 0
+	## Moved on whenever any track's name or number changes: what MixState.index_named keys its map of
+	## names on, so a send known only by its destination's name finds it without a look at every track.
+	static var name_version := 0
 
-	var index: int = 0
-	var name: String = ""
+	var index: int = 0:
+		set(value):
+			if value != index:
+				index = value
+				name_version += 1
+	var name: String = "":
+		set(value):
+			if value != name:
+				name = value
+				name_version += 1
 	## The DAW's normalised fader position, 0..1 -- NOT a gain multiplier and NOT dB. Converting it
 	## for display is a control's business; storing it converted would lose the round trip.
 	var volume: float = 0.716
@@ -382,6 +395,7 @@ var tracks: Dictionary = {}:
 	set(value):
 		tracks = value
 		TrackState.solo_version += 1
+		TrackState.name_version += 1
 var master := MasterState.new()
 var playing: bool = false
 var recording: bool = false
@@ -864,6 +878,26 @@ func starts_group(index: int) -> bool:
 	if track(index).folder_depth > 0:
 		return true
 	return folder_level(index) < folder_level(order[at - 1])
+
+
+## The first track (in track order) whose display name is `display`, or -1. From a map made again only
+## when a name or a number changes or a track comes or goes (TrackState.name_version): every send known
+## only by name (all of them, over OSC without the bridge) looked at every track, for every send, for
+## every track asking what arrives at it -- 770,000 looks a frame on a 64-track Reaper project.
+func index_named(display: String) -> int:
+	var key := [TrackState.name_version, tracks.size()]
+	if key != _named_key:
+		_named_key = key
+		_named.clear()
+		for index in track_indices():
+			var shown: String = track(index).display_name()
+			if not _named.has(shown):
+				_named[shown] = index
+	return int(_named.get(display, -1))
+
+
+var _named_key: Array = []
+var _named := {}
 
 
 func track_indices() -> Array:

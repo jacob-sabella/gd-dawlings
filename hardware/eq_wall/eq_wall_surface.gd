@@ -422,6 +422,9 @@ func redraw() -> void:
 				n.queue_free()
 			shapes.erase(t)
 	var tracks: Array = shown.keys()
+	_order.clear()
+	for i in tracks.size():
+		_order[tracks[i]] = i
 	tracks.sort()
 	# The glows first, so the shapes' names keep off them: each glow is lettered, and a name
 	# across one would print over its own.
@@ -433,6 +436,11 @@ func redraw() -> void:
 	_draw_key(tracks)
 
 
+## Each shown track's place in `shown` (its shape's depth), and each band's height on the board, for `_draw_shape`.
+var _order := {}
+var _band_y := PackedFloat32Array()
+
+
 ## A track's shape drawn again, and its name put beside it at the first height near its loudest
 ## band that is clear of everything in `taken` (spans up the board, [bottom, top] in m), which it
 ## then joins. Where a glow over that band already names the track, the shape's name is left
@@ -441,18 +449,21 @@ func _draw_shape(track: int, bands: PackedFloat32Array, taken: Array[Vector2]) -
 	if not shapes.has(track):
 		var fill := MeshInstance3D.new()
 		fill.name = "Shape%d" % track
-		fill.mesh = ImmediateMesh.new()
+		fill.mesh = ArrayMesh.new()
 		fill.material_override = hatch_material(track)
 		fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Culled as the whole board: its mesh keeps the bounds of the shape it was made with (_set_surface).
+		fill.custom_aabb = _board_box()
 		_live.add_child(fill)
 		var edge := MeshInstance3D.new()
 		edge.name = "Edge%d" % track
-		edge.mesh = ImmediateMesh.new()
+		edge.mesh = ArrayMesh.new()
 		var ink := StandardMaterial3D.new()
 		ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		ink.albedo_color = _colour(track).lightened(0.2)
 		edge.material_override = ink
 		edge.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		edge.custom_aabb = _board_box()
 		_live.add_child(edge)
 		var tag := _label(title_of(track), NAME_CAP, _colour(track).lightened(0.35))
 		tag.name = "Name%d" % track
@@ -461,26 +472,31 @@ func _draw_shape(track: int, bands: PackedFloat32Array, taken: Array[Vector2]) -
 		shapes[track] = {"fill": fill, "edge": edge, "name": tag}
 	var parts: Dictionary = shapes[track]
 	# A hair in front of the one before, so overlapping shapes do not fight for the same depth.
-	var z := 0.004 + 0.0008 * float(shown.keys().find(track))
-	var outline := _outline(bands)
-	var fill_mesh := parts["fill"].mesh as ImmediateMesh
-	fill_mesh.clear_surfaces()
-	fill_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
-	for i in range(outline.size() / 2 - 1):
-		var l0: Vector2 = outline[i]
-		var l1: Vector2 = outline[i + 1]
-		var r0: Vector2 = outline[outline.size() - 1 - i]
-		var r1: Vector2 = outline[outline.size() - 2 - i]
-		for p: Vector2 in [l0, r0, l1, l1, r0, r1]:
-			fill_mesh.surface_add_vertex(Vector3(p.x, p.y, z))
-	fill_mesh.surface_end()
-	var edge_mesh := parts["edge"].mesh as ImmediateMesh
-	edge_mesh.clear_surfaces()
-	edge_mesh.surface_begin(Mesh.PRIMITIVE_LINE_STRIP)
-	for p: Vector2 in outline:
-		edge_mesh.surface_add_vertex(Vector3(p.x, p.y, z + 0.0004))
-	edge_mesh.surface_add_vertex(Vector3(outline[0].x, outline[0].y, z + 0.0004))
-	edge_mesh.surface_end()
+	var z := 0.004 + 0.0008 * float(_order.get(track, 0))
+	# Straight from the bands as one strip, a row (left, right) at each height of `_outline`, and the edge
+	# up the left and down the right: a vertex at a time through an ImmediateMesh, three to a corner, was most
+	# of a redraw (45 us a shape, 3.4 ms for a ninety-track wall, ten times a second).
+	if _band_y.size() != Spectra.BANDS:
+		_outline(bands)
+	var rows := Spectra.BANDS + 2
+	var x0 := middle_x()
+	var strip := PackedVector3Array()
+	strip.resize(rows * 2)
+	var line := PackedVector3Array()
+	line.resize(rows * 2 + 1)
+	for r in rows:
+		var band := clampi(r - 1, 0, Spectra.BANDS - 1)
+		var w := reach_of(bands[band])
+		var y: float = BOTTOM if r == 0 else (BOTTOM + TALL if r == rows - 1 else _band_y[band])
+		var left := Vector3(x0 - w, y, z)
+		var right := Vector3(x0 + w, y, z)
+		strip[r * 2] = left
+		strip[r * 2 + 1] = right
+		line[r] = left + Vector3(0, 0, 0.0004)
+		line[rows * 2 - 1 - r] = right + Vector3(0, 0, 0.0004)
+	line[rows * 2] = line[0]
+	_set_surface(parts["fill"].mesh as ArrayMesh, Mesh.PRIMITIVE_TRIANGLE_STRIP, strip)
+	_set_surface(parts["edge"].mesh as ArrayMesh, Mesh.PRIMITIVE_LINE_STRIP, line)
 	var top := loudest(bands)
 	var tag := parts["name"] as Label3D
 	tag.visible = reach_of(bands[top]) > 0.0
@@ -504,6 +520,25 @@ func _draw_shape(track: int, bands: PackedFloat32Array, taken: Array[Vector2]) -
 	beside(tag, 1.0, reach, y, 0.03)
 
 
+## `mesh` made of one surface of `points` drawn as `primitive`: its vertices written over in place when it
+## already has that many (a shape always has), since a new surface each redraw was 28 us a shape.
+static func _set_surface(mesh: ArrayMesh, primitive: Mesh.PrimitiveType, points: PackedVector3Array) -> void:
+	if mesh.get_surface_count() == 1 and mesh.surface_get_array_len(0) == points.size() \
+			and mesh.surface_get_primitive_type(0) == primitive:
+		mesh.surface_update_vertex_region(0, 0, points.to_byte_array())
+		return
+	mesh.clear_surfaces()
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = points
+	mesh.add_surface_from_arrays(primitive, arrays)
+
+
+## The graph's whole area, a little proud of the board, as the shapes' culling bounds.
+static func _board_box() -> AABB:
+	return AABB(Vector3(middle_x() - WIDE * 0.5, BOTTOM, -0.01), Vector3(WIDE, TALL, 0.2))
+
+
 ## A shape's outline, in the wall's frame: up its left side, from 20 Hz at the foot to 20 kHz at
 ## the top, and down its right.
 func _outline(bands: PackedFloat32Array) -> PackedVector2Array:
@@ -512,9 +547,13 @@ func _outline(bands: PackedFloat32Array) -> PackedVector2Array:
 	var right := PackedVector2Array()
 	left.append(Vector2(x0 - reach_of(bands[0]), BOTTOM))
 	right.append(Vector2(x0 + reach_of(bands[0]), BOTTOM))
+	if _band_y.size() != Spectra.BANDS:
+		_band_y.resize(Spectra.BANDS)
+		for i in Spectra.BANDS:
+			_band_y[i] = clampf(y_of_band(i), BOTTOM, BOTTOM + TALL)
 	for i in Spectra.BANDS:
 		var w := reach_of(bands[i])
-		var y := clampf(y_of_band(i), BOTTOM, BOTTOM + TALL)
+		var y := _band_y[i]
 		left.append(Vector2(x0 - w, y))
 		right.append(Vector2(x0 + w, y))
 	left.append(Vector2(x0 - reach_of(bands[Spectra.BANDS - 1]), BOTTOM + TALL))

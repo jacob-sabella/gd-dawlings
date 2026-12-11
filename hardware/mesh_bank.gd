@@ -52,6 +52,12 @@ func _init() -> void:
 ## lamps, in exchange for being able to assert that a mute light is on.
 var _colours: PackedColorArray = PackedColorArray()
 var _committed := false
+## The multimesh's buffer as this bank last wrote it (16 floats an instance: a transform's 12, then its
+## colour's 4), written to by `move_slot` and `set_colour` and handed over whole once a frame (`_flush`).
+## A call to the server per slot was the cost of a bank that moves: 640 beads were 1,280 calls a frame.
+var _buffer := PackedFloat32Array()
+var _flush_due := false
+var _batched := false
 
 
 ## A bank of `size` lamps: unshaded, bright enough to bloom, casting no shadow.
@@ -205,9 +211,18 @@ func commit() -> void:
 		return
 	_committed = true
 	multimesh.instance_count = _transforms.size()
+	# Batched where the buffer is the layout written here: a 3D transform and a colour, no custom data.
+	_batched = multimesh.transform_format == MultiMesh.TRANSFORM_3D and multimesh.use_colors and not multimesh.use_custom_data
+	if not _batched:
+		for i in _transforms.size():
+			multimesh.set_instance_transform(i, _transforms[i])
+			multimesh.set_instance_color(i, _colours[i])
+		return
+	_buffer.resize(_transforms.size() * 16)
 	for i in _transforms.size():
-		multimesh.set_instance_transform(i, _transforms[i])
-		multimesh.set_instance_color(i, _colours[i])
+		_write_transform(i, _transforms[i])
+		_write_colour(i, _colours[i])
+	multimesh.buffer = _buffer
 
 
 ## Colour instance `index`; ignored out of range, and applied to the multimesh once the bank is committed.
@@ -215,8 +230,11 @@ func set_colour(index: int, colour: Color) -> void:
 	if index < 0 or index >= _colours.size():
 		return
 	_colours[index] = colour
-	if _committed:
+	if _committed and not _batched:
 		multimesh.set_instance_color(index, colour)
+	elif _committed:
+		_write_colour(index, colour)
+		_flush_soon()
 
 
 ## Move a slot after the fact. A fader cap slides and a knob turns, so not everything in a bank
@@ -228,8 +246,49 @@ func move_slot(index: int, at: Transform3D) -> void:
 	if index < 0 or index >= _transforms.size():
 		return
 	_transforms[index] = at
-	if _committed:
+	if _committed and not _batched:
 		multimesh.set_instance_transform(index, at)
+	elif _committed:
+		_write_transform(index, at)
+		_flush_soon()
+
+
+func _write_transform(index: int, at: Transform3D) -> void:
+	var o := index * 16
+	var b := at.basis
+	_buffer[o] = b.x.x
+	_buffer[o + 1] = b.y.x
+	_buffer[o + 2] = b.z.x
+	_buffer[o + 3] = at.origin.x
+	_buffer[o + 4] = b.x.y
+	_buffer[o + 5] = b.y.y
+	_buffer[o + 6] = b.z.y
+	_buffer[o + 7] = at.origin.y
+	_buffer[o + 8] = b.x.z
+	_buffer[o + 9] = b.y.z
+	_buffer[o + 10] = b.z.z
+	_buffer[o + 11] = at.origin.z
+
+
+func _write_colour(index: int, colour: Color) -> void:
+	var o := index * 16 + 12
+	_buffer[o] = colour.r
+	_buffer[o + 1] = colour.g
+	_buffer[o + 2] = colour.b
+	_buffer[o + 3] = colour.a
+
+
+func _flush_soon() -> void:
+	if not _flush_due:
+		_flush_due = true
+		_flush.call_deferred()
+
+
+## Everything moved or recoloured since the last flush, to the server in one call.
+func _flush() -> void:
+	_flush_due = false
+	if _committed and multimesh != null and multimesh.instance_count * 16 == _buffer.size():
+		multimesh.buffer = _buffer
 
 
 ## What this slot was last told to be. Read from the retained copy rather than from the

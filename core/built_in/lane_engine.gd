@@ -46,6 +46,7 @@ static func available() -> bool:
 func build() -> void:
 	clear()
 	transport = ClassDB.instantiate(&"DawKitTransport")
+	_told = []
 	transport.set_rate(int(AudioServer.get_mix_rate()))
 	for index in backend._bus:
 		_lanes[index] = _lane(true)
@@ -94,6 +95,14 @@ func clear() -> void:
 
 ## Every frame, from GodotBackend._drive_meters: the transport kept where the song is, the playhead
 ## moved on by it, and each lane given its clips if they changed.
+## Lanes worked out again per call: a third of them (see `drive`), so each at 20 Hz when the meters
+## run at 60.
+const SHARES := 3
+## What the transport was last told (tempo, signature, loop, hold), so it is told again only on a change.
+var _told: Array = []
+var _turn := 0
+
+
 func drive(delta: float) -> void:
 	var s := backend.state
 	var bpm := s.tempo
@@ -101,21 +110,28 @@ func drive(delta: float) -> void:
 		var map := s.tempo_map()
 		bpm = map.bpm_at(map.beat_at(s.position_seconds))
 	# For plugins that keep time with the song (a synced delay, an arpeggiator).
-	transport.set_tempo(bpm, s.beats_per_bar, s.beat_unit)
-	transport.set_loop(s.loop_start, s.loop_end, s.looping and s.has_loop_range())
-	# Nothing but the click before a count-in's end, as in Reaper; the song too with pre-roll.
-	transport.set_hold(s.count_in_to if s.count_in_to >= 0.0 and s.playing and not s.pre_roll else -1.0)
+	# Told only on a change: each is a call into the mixer, which waits on the audio thread while it mixes
+	# (at ninety tracks, up to two milliseconds of a frame, to say what it already knew).
+	var told := [bpm, s.beats_per_bar, s.beat_unit, s.loop_start, s.loop_end, s.looping and s.has_loop_range(),
+			s.count_in_to if s.count_in_to >= 0.0 and s.playing and not s.pre_roll else -1.0]
+	if told != _told:
+		_told = told
+		transport.set_tempo(bpm, s.beats_per_bar, s.beat_unit)
+		transport.set_loop(s.loop_start, s.loop_end, s.looping and s.has_loop_range())
+		# Nothing but the click before a count-in's end, as in Reaper; the song too with pre-roll.
+		transport.set_hold(told[6])
 	var headless := AudioServer.get_driver_name() == "Dummy"
+	var all_now := false
 	if s.playing:
 		if not transport.is_playing() or s.position_seconds != _said:
 			# Play pressed, or the playhead moved: the song from here, from the next block mixed.
 			transport.play_from(s.position_seconds, MIX_SECONDS_AHEAD)
+			all_now = true
 		elif headless:
 			# The dummy driver mixes in lumps too coarse to read a playhead from.
 			s.position_seconds += delta
 		else:
-			s.position_seconds = _follow(transport.song_seconds() + minf(AudioServer.get_time_since_last_mix(),
-					AudioServer.get_output_latency()), delta)
+			s.position_seconds = _follow(_reading_now() + minf(_since_reading(), OutputLatency.seconds()), delta)
 			if s.looping and s.has_loop_range() and s.position_seconds >= s.loop_end:
 				s.position_seconds = s.loop_start + fmod(s.position_seconds - s.loop_end, s.loop_end - s.loop_start)
 		_said = s.position_seconds
@@ -124,16 +140,24 @@ func drive(delta: float) -> void:
 		# standing where the scrub put it (GodotBackend.scrub).
 		if backend.take_fresh_scrub() or not transport.is_playing():
 			transport.play_from(s.position_seconds, MIX_SECONDS_AHEAD)
+			all_now = true
 		_said = NAN
 	else:
 		if transport.is_playing():
 			transport.stop()
 		_said = NAN
+	# What each lane plays is worked out again for a share of the lanes a call (SHARES of them), so each
+	# lane is looked at SHARES times less often: every lane every call was 1.4 ms a call at 90 tracks,
+	# for lists that had almost never changed. All of them at once when the song starts or jumps.
+	var share := 0
 	for index in _lanes:
 		for p in backend._players.get(index, []):
 			_keep_playing(p, _lanes[index])
-		_give(_lanes[index], index, clips_for(index))
-		_play_through(_lanes[index], index)
+		if all_now or share % SHARES == _turn:
+			_give(_lanes[index], index, clips_for(index))
+			_play_through(_lanes[index], index)
+		share += 1
+	_turn = (_turn + 1) % SHARES
 	_keep_playing(_click[1], _click[0])
 	_give(_click[0], 0, click_clips())
 
@@ -146,6 +170,25 @@ const SNAP_SECONDS := 0.05
 const EASE := 0.1
 
 
+## The transport's song position, and how long ago (s) it last moved. It moves once a mixed block, so the
+## time since is the time since the last mix, read on this thread: AudioServer.get_time_since_last_mix
+## waits for the mixer's lock, and at ninety tracks that wait was nearly two milliseconds a frame.
+func _reading_now() -> float:
+	var reading: float = transport.song_seconds()
+	if reading != _reading:
+		_reading = reading
+		_reading_at = Time.get_ticks_usec()
+	return reading
+
+
+func _since_reading() -> float:
+	return (Time.get_ticks_usec() - _reading_at) / 1000000.0
+
+
+var _reading := NAN
+var _reading_at := 0
+
+
 func _follow(reading: float, delta: float) -> float:
 	var next := _said + delta
 	var off := reading - next
@@ -155,15 +198,30 @@ func _follow(reading: float, delta: float) -> float:
 
 
 func _give(lane: Object, key: int, clips: Array) -> void:
-	# Compared without the sounds themselves: their ids say which they are.
-	var plain := clips.map(func(c: Dictionary) -> Dictionary:
+	# Compared without the sounds themselves: their ids say which they are. Field by field rather
+	# than through copies with the sound taken out, which cost a copy of every clip every call.
+	if _same_clips(_given.get(key), clips):
+		return
+	_given[key] = clips.map(func(c: Dictionary) -> Dictionary:
 		var d := c.duplicate()
 		d.erase("wav")
 		return d)
-	if _given.get(key) == plain:
-		return
-	_given[key] = plain
 	lane.set_clips(clips)
+
+
+## Whether `plain` (clips as last given, without their sounds) is `clips` but for the sounds.
+static func _same_clips(plain, clips: Array) -> bool:
+	if not plain is Array or (plain as Array).size() != clips.size():
+		return false
+	for i in clips.size():
+		var a: Dictionary = plain[i]
+		var b: Dictionary = clips[i]
+		if a.size() != b.size() - (1 if b.has("wav") else 0):
+			return false
+		for k in b:
+			if k != "wav" and (not a.has(k) or a[k] != b[k]):
+				return false
+	return true
 
 
 ## A track with an instrument plugin plays its notes through it, in its lane: the plugin and the

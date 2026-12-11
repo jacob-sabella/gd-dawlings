@@ -73,6 +73,15 @@ var _camera: Camera3D
 var _glass: MeshInstance3D
 var _material: ShaderMaterial
 var _env_clock := 0.0
+## The reflection is drawn at most REFRESH_HZ: it is a second pass over the whole room, its shadows
+## included (1.4 ms of CPU and 1.1 of GPU a frame at 48 tracks), and above 60 a second nobody sees a
+## mirror's image lag one frame behind. Below that rate it is drawn every frame, as it always was.
+const REFRESH_HZ := 60.0
+## And at SMALL_HZ while the glass is under SMALL_SHARE of the view's height: across the room it is a
+## small picture, and its second pass over the room is the same work however small it is drawn.
+const SMALL_HZ := 30.0
+const SMALL_SHARE := 0.25
+var _refresh_owed := 1.0
 
 
 func _ready() -> void:
@@ -85,6 +94,10 @@ func _ready() -> void:
 	var tall := 1024 if rich else 512
 	_viewport.size = Vector2i(maxi(16, roundi(tall * glass_size.x / glass_size.y)), tall)
 	_viewport.msaa_3d = Viewport.MSAA_2X if rich else Viewport.MSAA_DISABLED
+	# The lamps' shadows are not drawn again for the reflection: a viewport has an atlas of its own, and
+	# filling it was most of the reflection's pass (its draws were the room's shadow draws once more). The
+	# sun's shadows are still in it; a lamp lights the room in the glass, unshadowed.
+	_viewport.positional_shadow_atlas_size = 0
 	add_child(_viewport)
 	_camera = Camera3D.new()
 	_camera.projection = Camera3D.PROJECTION_FRUSTUM
@@ -127,7 +140,16 @@ func _process(delta: float) -> void:
 		setup = reflection(global_transform, glass_size, eye.get_global_transform_interpolated().origin)
 	if setup.is_empty():
 		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		# Drawn at once when it comes into view again.
+		_refresh_owed = 1.0
 		return
+	_refresh_owed += delta
+	var hz := REFRESH_HZ if _share_of_view(eye) >= SMALL_SHARE else SMALL_HZ
+	if _refresh_owed < 1.0 / hz - 0.0005:
+		# Drawn a moment ago: this frame shows that, from where the eye was then.
+		_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		return
+	_refresh_owed = 0.0
 	_camera.global_transform = setup["transform"]
 	_camera.set_frustum(setup["size"], setup["offset"], setup["near"], _camera.far)
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -136,6 +158,22 @@ func _process(delta: float) -> void:
 	if _env_clock > 1.0:
 		_env_clock = 0.0
 		_copy_environment()
+
+
+## How much of the view's height the glass spans from `eye`, about (0..1 and over); 1 when it cannot say.
+func _share_of_view(eye: Camera3D) -> float:
+	var vp := eye.get_viewport()
+	if vp == null or eye.is_position_behind(global_position):
+		return 1.0
+	var up := global_transform.basis.y * glass_size.y * 0.5
+	var top := global_position + up
+	var bottom := global_position - up
+	if eye.is_position_behind(top) or eye.is_position_behind(bottom):
+		return 1.0
+	var tall := vp.get_visible_rect().size.y
+	if tall <= 0.0:
+		return 1.0
+	return absf(eye.unproject_position(top).y - eye.unproject_position(bottom).y) / tall
 
 
 ## Whether the glass is anywhere in front of `eye` and near enough to be worth drawing.

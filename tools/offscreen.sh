@@ -23,7 +23,7 @@ offscreen_run() {
     # next free number down is used instead. Nobody's view is moved to make room.
     local shown ws="$OFFSCREEN_WORKSPACE"
     shown=" $(hyprctl monitors -j 2>/dev/null | python3 -c 'import json, sys
-print(" ".join(str(m["activeWorkspace"]["id"]) for m in json.load(sys.stdin)))' 2>/dev/null) "
+print(" ".join(str(m.get("activeWorkspace", {}).get("id", "")) for m in json.load(sys.stdin)))' 2>/dev/null || true) "
     while [[ "$shown" == *" $ws "* ]] && [ "$ws" -gt 6 ]; do ws=$((ws - 1)); done
     local dir
     dir="$(mktemp -d)"

@@ -134,9 +134,25 @@ static func key_send(from_track: int, to_track: int) -> int:
 	return 0
 
 
+## `pairs()` held from `hold_pairs` to `release_pairs`: for a pass that asks it once a voice and changes
+## no send in between (StageTable's refresh). Read only: the same array is given to every caller.
+static var _held: Variant = null
+
+
+static func hold_pairs() -> void:
+	_held = null
+	_held = pairs()
+
+
+static func release_pairs() -> void:
+	_held = null
+
+
 ## Every key send between two tracks in the cache, as [from, to] pairs in track order: every rope
 ## there is, whether a rope or the patchbay made it.
 static func pairs() -> Array:
+	if _held != null:
+		return _held
 	var out: Array = []
 	if DAW.state == null:
 		return out

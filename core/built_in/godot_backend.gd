@@ -978,14 +978,33 @@ func _apply_master() -> void:
 	(AudioServer.get_bus_effect(_master_bus, 0) as AudioEffectPanner).pan = (state.master.pan - 0.5) * 2.0
 
 
+## The soloed tracks, worked out again only when a solo changes or a track comes or goes
+## (MixState.TrackState.solo_version, as SignalBeads.any_solo keeps it): `audible` is asked for every
+## track (each spectrum read asks it), and filtering every track for each was ninety times ninety looks a frame.
+func _soloed() -> Array:
+	var key := [state.get_instance_id(), MixState.TrackState.solo_version, state.tracks.size()]
+	if key != _soloed_key:
+		_soloed_key = key
+		_soloed_list = state.track_indices().filter(func(i): return state.tracks[i].solo)
+	return _soloed_list
+
+
+var _soloed_key := []
+var _soloed_list: Array = []
+
+
 ## Whether a track can be heard, given every mute and solo on the desk. Solo is solo-in-place:
 ## a soloed track's folder and the returns it sends to stay up, or soloing a snare would
 ## take away the drum bus it plays through and the reverb it sits in.
 func audible(index: int) -> bool:
+	return _audible_among(index, _soloed())
+
+
+## `audible`, given which tracks are soloed.
+func _audible_among(index: int, soloed: Array) -> bool:
 	var t: MixState.TrackState = state.tracks[index]
 	if t.mute:
 		return false
-	var soloed: Array = state.track_indices().filter(func(i): return state.tracks[i].solo)
 	if soloed.is_empty() or t.solo:
 		return true
 	for s in soloed:
@@ -1914,16 +1933,27 @@ func _filled(row: Dictionary) -> Dictionary:
 	return fresh
 
 
+## Each track's VU keys for replication, by track index (`_drive_levels`).
+var _vu_keys := {}
+
+
 ## The meters, and the playhead, to the room.
 func _drive_levels() -> void:
 	_drive_signal(get_process_delta_time())
 	_drive_loudness(get_process_delta_time())
+	# Each track's two keys made once, and put straight among the volatile ones (they are /vu keys): a
+	# format and a classify for each, twice a track a frame, was half a millisecond at ninety tracks.
 	for index in _bus:
 		var t: MixState.TrackState = state.tracks[index]
 		t.vu_l = meter(AudioServer.get_bus_peak_volume_left_db(_bus[index], 0))
 		t.vu_r = meter(AudioServer.get_bus_peak_volume_right_db(_bus[index], 0))
-		record_for_replication("/track/%d/vu/L" % index, [t.vu_l])
-		record_for_replication("/track/%d/vu/R" % index, [t.vu_r])
+		if is_authority:
+			var keys: PackedStringArray = _vu_keys.get(index, PackedStringArray())
+			if keys.is_empty():
+				keys = PackedStringArray(["/track/%d/vu/L" % index, "/track/%d/vu/R" % index])
+				_vu_keys[index] = keys
+			_repl_volatile[keys[0]] = [t.vu_l]
+			_repl_volatile[keys[1]] = [t.vu_r]
 	if _master_bus >= 0:
 		var m := state.master
 		m.vu_l = meter(AudioServer.get_bus_peak_volume_left_db(_master_bus, 0))
@@ -1945,7 +1975,9 @@ const METER_SEND_HZ := 10.0
 ## The most frames a probe's RMS is read from at once, every RMS_STEP-th of them, and how quickly
 ## it follows (its power, per read): about 300 ms to settle at METER_HZ.
 const RMS_FRAMES := 1024
-const RMS_STEP := 2
+## Every 8th frame: 128 samples a read at 30 reads a second, smoothed, is plenty for a level, and the
+## GDScript loop over them was 30 us a probe at every 2nd (0.9 ms a frame at 90 tracks).
+const RMS_STEP := 8
 const RMS_FOLLOW := 0.12
 ## Under this a bus peak is no signal (the AudioServer says -200 dB for none).
 const SILENT_DB := -150.0
@@ -2254,7 +2286,7 @@ func track_spectrum(track_index: int) -> PackedFloat32Array:
 		reads = [now]
 		_spectra[track_index] = reads
 	var t: MixState.TrackState = state.tracks[track_index]
-	if not audible(track_index) or t.volume <= 0.0:
+	if not _audible_among(track_index, _soloed()) or t.volume <= 0.0:
 		return out
 	var gain := taper_to_db(t.volume) + state.vca_db(t.group)
 	for i in Spectra.BANDS:
@@ -2276,14 +2308,22 @@ func _read_spectrum(track_index: int) -> PackedFloat32Array:
 	var inst := AudioServer.get_bus_effect_instance(_bus[track_index], slot) as AudioEffectSpectrumAnalyzerInstance
 	if inst == null:
 		return PackedFloat32Array()
+	if _band_edges.size() != Spectra.BANDS:
+		_band_edges.resize(Spectra.BANDS)
+		for i in Spectra.BANDS:
+			_band_edges[i] = Spectra.edges(i)
 	var out := PackedFloat32Array()
 	out.resize(Spectra.BANDS)
 	for i in Spectra.BANDS:
-		var edge := Spectra.edges(i)
+		var edge := _band_edges[i]
 		var m := inst.get_magnitude_for_frequency_range(edge.x, edge.y)
 		var peak := maxf(m.x, m.y) * SPECTRUM_GAIN
 		out[i] = peak * peak
 	return out
+
+
+## Each band's edges (Spectra.edges), worked out once rather than for every band of every track a read.
+static var _band_edges := PackedVector2Array()
 
 
 ## Every track's spectrum read, Spectra.READ_HZ times a second, while anyone has asked lately.

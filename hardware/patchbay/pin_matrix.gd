@@ -119,6 +119,9 @@ var row_meter: Callable = Callable()
 ## (column key) -> Vector3(peak dBFS, how many feed it, how): what arrives at the column. Unset,
 ## columns have none.
 var col_meter: Callable = Callable()
+## () -> {column key: Vector3}: every column's `col_meter` at once, where working them out together is
+## cheaper (a return's arrival is a pass over every send). Set, the header meters read it once a read.
+var col_meters: Callable = Callable()
 ## (row key, column key) -> Vector3(peak dBFS, 0, how): what a seated pin carries. Set, the pins
 ## pulse with it rather than `signal_of`, dull while it is silent, and the skyline is as tall.
 var pin_meter: Callable = Callable()
@@ -945,6 +948,7 @@ func _read_meters(delta: float, motion: float) -> void:
 				if pin.r == line.index:
 					_paint_pin(pin)
 	var base := _row_lines.size() * 4
+	var all_cols: Dictionary = col_meters.call() if col_meters.is_valid() else {}
 	for b in _col_lines.size():
 		var line := _col_lines[b]
 		var slot := base + b * 4
@@ -952,7 +956,8 @@ func _read_meters(delta: float, motion: float) -> void:
 			_hide_meter(slot)
 			continue
 		var it: Dictionary = _cols[line.index]
-		var m: Vector3 = col_meter.call(it["key"])
+		var m: Vector3 = all_cols.get(it["key"], Vector3(-INF, 0.0, SignalGraph.UNKNOWN)) if col_meters.is_valid() \
+				else col_meter.call(it["key"])
 		var st := _level_state(_col_level, it["key"])
 		_follow_level(st, m, delta, now)
 		_draw_meter(slot, false, line, it, st, now, motion, lit and line.index != _lit_col)

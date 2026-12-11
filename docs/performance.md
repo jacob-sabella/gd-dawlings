@@ -13,6 +13,51 @@ VENUE=cabin tools/budget.sh 13       # another venue
 XDG_DATA_HOME=/tmp/clean tools/budget.sh 13   # with no saved rooms, patches or profile
 ```
 
+`--phases` (on the game's own command line, beside `--budget`) splits the frame by the engine's signals into physics,
+process, draw and the rest, and prints the process phase per frame as `BUDGET.series process`. Use it when frame time
+is high but no script's `_process` accounts for it (`--script-costs` cannot see work done from a signal handler).
+Found that way (2026-12-10): under Reaper every refresh of its surfaces (on connect, and after a track is added, moved
+or deleted, as the modular room does for its own track) restated every plugin's name and bypass and every send, and
+`StageTable` refreshed all its voices per message, 10 to 28 ms each; on the 42-track rig that was 10 to 20 s at
+under 10 fps. Its refresh is now once a frame, and `MixWire` tells `fx_changed` for a name or bypass only on a change.
+
+The same day, toward 120 fps (8.3 ms) on the heavy rows (`--play`, mean frame over 300 frames). The window is
+whatever the compositor tiles it to, not `--resolution`: these are 3820x1025, alone on a workspace. On a workspace
+that splits it (1905 wide) the same rows draw 40% fewer objects and read 2 ms faster, so compare like with like
+(`hyprctl clients` shows the size; `OFFSCREEN_WORKSPACE=12` picks an empty one when 10 is on a monitor).
+
+| Row | Before | After |
+|---|---|---|
+| 48 tracks, seat | 41 ms | 6.4 ms |
+| 48 tracks, wide (`--cam 0,-0.35,7.0,0,1.0,0`) | | 6.4 ms |
+| 90 tracks | 11.4 to 12.4 ms | 7.2 to 7.6 ms |
+| modular rack (`--modular --walk rack,1.5`) | 27 ms | 3.2 ms |
+| Reaper rig, 64 tracks, `--reaper --play --modular --warmup 450` | 113 ms (236 ms with `--reaper` given) | 5.9 to 6.6 ms |
+
+What it took: the screenshot harness (`shot_drive.gd`) searched the whole tree twice a physics tick in every session;
+the key light's soft shadow (`light_angular_distance` 1.2 -> 0, soft-low filter) was half the GPU; the mirror is
+drawn at most 60 times a second (30 while it is under a quarter of the view) and without the lamps' shadows; the EQ
+wall's clash pairs skip tracks with no loud band in common, and its shapes are ArrayMeshes updated in place; the
+built-in lanes hand clips to a third of the lanes a frame, compare them without copies, and tell the transport its
+tempo, loop and hold only on a change; the stage meters read every 8th sample for RMS; the hover card re-letters
+only when its words change; `MeshBank` writes one buffer a frame instead of a call per instance; two of the
+studio's downlights cast shadows, not five (each shadowed spot is a cull of the room every frame, 0.1 ms of CPU).
+
+Under Reaper, sends are known by their destination's NAME (OSC has no index), and every `SendState.resolve`
+looked at every track: the patchbay's column meters, `StageTable.room_track` and `Sidechain.pairs` came to 770,000
+looks a frame on the 64-track rig. `MixState.index_named` keeps a map rebuilt only when a name or number changes,
+`SignalGraph.arrivals` works out every return in one pass, and the stage table holds the room and the pairs for
+one refresh. Reaper's restating of the whole project on connect still costs about 23 ms a frame for 2 to 3 s.
+
+Two lessons from the profiler. Native calls that take the audio mixer's lock block the main thread for as long as
+the mixer holds it, up to 2 ms at 90 tracks, and up to 7 ms for `AudioServer.get_output_latency`: ask once
+(`OutputLatency.seconds()`, re-asked on a worker once a second), and don't call `get_time_since_last_mix` or a
+DawKit setter every frame when nothing changed. And `--script-costs` windows are noisy (about 1 ms either way at
+90 tracks), so confirm a candidate with a long `--without-script` run. The Godot remote debugger's profiler
+(`--remote-debug tcp://127.0.0.1:PORT` against a small server that asks for `profiler:scripts` with
+`[true, [256]]`) gives per-function self and total time per frame, worker threads included, and its `visual`
+profiler gives the renderer's stages. `--warmup N`, `--cost-window N` and `--no-mirror` were added to `budget.gd`.
+
 `tools/budget.sh` ends with a verdict (`budget: PASS`, or a FAIL line and exit 1): each row's draws and primitives
 at most 5% over the reference rows below (kept in the script as `REF`; 48 fitted remeasured at 0a32bba, see the
 script), and the singer's voice, CHIMERA rendered through the rack, at most 25% of one core (`tools/budget.sh voice`

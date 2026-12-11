@@ -132,7 +132,7 @@ func follow(at: float, delta: float) -> void:
 
 ## The figure on its tag: how late what the hand does is heard (s), its queue and the card's.
 static func latency_seconds() -> float:
-	return BUFFER + AudioServer.get_output_latency()
+	return BUFFER + OutputLatency.seconds()
 
 
 ## `count` frames at RATE of `source` (stereo, at `source_rate`, read round its length), read in a

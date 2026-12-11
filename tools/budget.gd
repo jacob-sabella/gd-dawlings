@@ -45,7 +45,7 @@ extends Node
 
 ## Frames to let the scene settle before sampling. The surfaces rebuild on the first frames
 ## they are told about a project, and measuring during a rebuild measures the rebuild.
-const WARMUP := 45
+var WARMUP := 45
 ## Frames to average over. Long enough to ride out the meter animation, short enough that a
 ## sweep of six sizes is not a coffee break.
 var SAMPLE := 40
@@ -72,6 +72,15 @@ func _ready() -> void:
 	if wo >= 0 and wo + 1 < args.size():
 		_without_script = args[wo + 1]
 	# Longer, for a profiler to see steady state rather than the load.
+	# `--warmup N`: more frames before sampling, for a scene that settles slowly (Reaper catching up
+	# with a project on connect takes about 100).
+	# `--cost-window N`: frames per --script-costs window (40); longer is steadier.
+	var cw := args.find("--cost-window")
+	if cw >= 0 and cw + 1 < args.size():
+		COST_WINDOW = int(args[cw + 1])
+	var wu := args.find("--warmup")
+	if wu >= 0 and wu + 1 < args.size():
+		WARMUP = int(args[wu + 1])
 	var at := args.find("--sample")
 	if at >= 0 and at + 1 < args.size():
 		SAMPLE = int(args[at + 1])
@@ -93,8 +102,40 @@ func _ready() -> void:
 	# plus everything else) cannot tell apart.
 	RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 
+	if args.has("--phases"):
+		get_tree().physics_frame.connect(func() -> void: _phase_mark(0))
+		get_tree().process_frame.connect(func() -> void: _phase_mark(1))
+		RenderingServer.frame_pre_draw.connect(func() -> void: _phase_mark(2))
+		RenderingServer.frame_post_draw.connect(func() -> void: _phase_mark(3))
+
 	# Last, so the scene is up and the backend is installed.
 	await get_tree().process_frame
+
+
+## `--phases`: where the frame's wall time goes, by the engine's own signals rather than by script: physics
+## (every tick of the frame, from the first physics_frame to process_frame), process (process_frame to
+## frame_pre_draw: every _process, deferred calls, coroutines resumed on process_frame), draw (pre to
+## post draw) and the rest (post draw to the next frame's first tick: input, the OS, sleeping). An
+## ablation of _process cannot see what runs from a signal, a timer or a coroutine; this can.
+var _phase_at := 0
+var _phase_last := -1
+var _phase_total := [0.0, 0.0, 0.0, 0.0]
+var _phase_ticks := 0
+## And every sampled frame's process phase (ms), as BUDGET.series process: whether it grows.
+var _process_series: Array[int] = []
+
+
+func _phase_mark(phase: int) -> void:
+	var now := Time.get_ticks_usec()
+	# The time since the last mark belongs to the phase that mark began.
+	if _phase_last >= 0 and _frames > WARMUP and _frames <= WARMUP + SAMPLE:
+		_phase_total[_phase_last] += (now - _phase_at) / 1000.0
+		if _phase_last == 1:
+			_process_series.append(roundi((now - _phase_at) / 1000.0))
+		if phase == 0:
+			_phase_ticks += 1
+	_phase_at = now
+	_phase_last = phase
 
 
 ## An ABLATION, not a feature. Hiding every Label3D and re-reading the counters is the only way
@@ -113,7 +154,7 @@ var _shadow_kind := ""
 ## a script.
 var _script_costs := false
 var _without_script := ""
-const COST_WINDOW := 40
+var COST_WINDOW := 40
 var _cost_scripts: Array[String] = []
 var _cost_nodes: Dictionary = {}
 var _cost_step := -1
@@ -165,6 +206,16 @@ func _process(delta: float) -> void:
 	if _first_frame_ms < 0:
 		_first_frame_ms = Time.get_ticks_msec()
 	if _frames <= WARMUP:
+		if _frames == WARMUP and OS.get_cmdline_user_args().has("--phases"):
+			for v in get_tree().root.find_children("*", "SubViewport", true, false):
+				RenderingServer.viewport_set_measure_render_time((v as SubViewport).get_viewport_rid(), true)
+		# `--no-mirror`: the venue's mirror not drawn, to see what its second pass over the room costs.
+		if _frames == WARMUP and OS.get_cmdline_user_args().has("--no-mirror"):
+			for m in get_tree().root.find_children("*", "Mirror", true, false):
+				m.set_process(false)
+				for v in m.find_children("*", "SubViewport", true, false):
+					(v as SubViewport).render_target_update_mode = SubViewport.UPDATE_DISABLED
+				print("BUDGET.ablation mirror off: %s" % m.get_path())
 		if _frames == WARMUP and _hide_labels:
 			_ablate()
 		if _frames == WARMUP and _without_script != "":
@@ -333,6 +384,26 @@ func _report() -> void:
 
 	print("BUDGET.series draws " + " ".join(PackedStringArray(_draw_series.map(func(d): return str(d)))))
 	print("BUDGET.series nodes " + " ".join(PackedStringArray(_node_series.map(func(d): return str(d)))))
+	if OS.get_cmdline_user_args().has("--phases"):
+		print("BUDGET.phases physics_ms=%.2f ticks_per_frame=%.2f process_ms=%.2f draw_ms=%.2f rest_ms=%.2f" % [
+			_phase_total[0] / SAMPLE, _phase_ticks / float(SAMPLE), _phase_total[1] / SAMPLE,
+			_phase_total[2] / SAMPLE, _phase_total[3] / SAMPLE])
+		var bodies := get_tree().root.find_children("*", "CollisionObject3D", true, false)
+		var shapes := 0
+		var areas := 0
+		for b in bodies:
+			shapes += (b as CollisionObject3D).get_shape_owners().size()
+			if b is Area3D:
+				areas += 1
+		print("BUDGET.physics bodies=%d areas=%d shape_owners=%d active=%d pairs=%d islands=%d" % [bodies.size(), areas, shapes,
+				Performance.get_monitor(Performance.PHYSICS_3D_ACTIVE_OBJECTS), Performance.get_monitor(Performance.PHYSICS_3D_COLLISION_PAIRS),
+				Performance.get_monitor(Performance.PHYSICS_3D_ISLAND_COUNT)])
+		for v in get_tree().root.find_children("*", "SubViewport", true, false):
+			var sv := v as SubViewport
+			print("BUDGET.subviewport %s size=%s update=%d cpu_ms=%.2f gpu_ms=%.2f" % [sv.get_path(), sv.size, sv.render_target_update_mode,
+					RenderingServer.viewport_get_measured_render_time_cpu(sv.get_viewport_rid()),
+					RenderingServer.viewport_get_measured_render_time_gpu(sv.get_viewport_rid())])
+		print("BUDGET.series process " + " ".join(PackedStringArray(_process_series.map(func(d): return str(d)))))
 	if OS.get_cmdline_user_args().has("--tree"):
 		_tree_breakdown()
 		# Which scripts run every frame, and on how many nodes: the writers of whatever moves.

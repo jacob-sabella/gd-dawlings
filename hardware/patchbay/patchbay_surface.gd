@@ -101,6 +101,7 @@ func _ready() -> void:
 	matrix.describe_line = _describe_line
 	matrix.row_meter = _row_meter
 	matrix.col_meter = _col_meter
+	matrix.col_meters = func() -> Dictionary: return SignalGraph.arrivals(DAW.state)
 	matrix.pin_meter = _pin_meter
 	matrix.level_db = _level_db
 	matrix.set_level_db = _set_level_db

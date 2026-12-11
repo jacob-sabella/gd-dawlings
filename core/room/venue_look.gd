@@ -109,7 +109,10 @@ func _house_key(key: DirectionalLight3D) -> void:
 	key.directional_shadow_blend_splits = true
 	key.shadow_normal_bias = 1.2
 	key.shadow_bias = 0.03
-	key.light_angular_distance = 1.2
+	# No contact-hardening (PCSS): an angular size made every pixel of the opaque pass search the
+	# cascades for its blockers, 3.6 of a 10.6 ms GPU frame at 48 tracks (tools/budget.gd, 2026-12-10).
+	# The edges stay soft by the filter and shadow_blur.
+	key.light_angular_distance = 0.0
 	key.shadow_blur = 1.0
 	key.light_color = Color(0.92, 0.94, 1.0)
 	key.rotation_degrees = Vector3(-62, 18, 0)
@@ -125,8 +128,10 @@ func _tune_renderer() -> void:
 	RenderingServer.directional_shadow_atlas_set_size(8192, true)
 	RenderingServer.directional_soft_shadow_filter_set_quality(
 			RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+	# Low for the lamps' and spots' own: soft-high cost 1.3 ms of GPU a frame for a difference
+	# only seen up close to a lamp's shadow (measured with the sun's PCSS already off).
 	RenderingServer.positional_soft_shadow_filter_set_quality(
-			RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+			RenderingServer.SHADOW_QUALITY_SOFT_LOW)
 	var view := studio.get_viewport()
 	if view != null:
 		view.positional_shadow_atlas_size = 8192
