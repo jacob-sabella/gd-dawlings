@@ -6038,6 +6038,17 @@ func _test_a_loom_lies_on_the_floor_and_misses_the_furniture() -> void:
 	studio.queue_free()
 
 
+## Whether `n` is inside a node whose script is one of `scripts`.
+static func _under_class(n: Node, scripts: Array) -> bool:
+	var at := n.get_parent()
+	while at != null:
+		for sc in scripts:
+			if is_instance_of(at, sc):
+				return true
+		at = at.get_parent()
+	return false
+
+
 func _test_every_light_in_the_room_comes_out_of_something() -> void:
 	# The room was lit by two OmniLights floating in mid-air with nothing around them. That is
 	# the same defect as the patchbay wired to nothing, one layer up: the light is real, the
@@ -6057,9 +6068,12 @@ func _test_every_light_in_the_room_comes_out_of_something() -> void:
 	# light as a missing lamp stand.
 	var every_light := studio.find_children("*", "OmniLight3D", true, false)
 	var carried := every_light.filter(func(n): return studio.body.is_ancestor_of(n))
+	# The rack wall's, the annex's, the vocal booth's desk lamp and the creature's perch lamp come out of
+	# their own fixtures: each is drawn with the thing it lights, so none is a practical.
 	var lamps := every_light.filter(func(n): return not studio.body.is_ancestor_of(n) \
 			and not (studio.rack_wall != null and studio.rack_wall.is_ancestor_of(n)) \
-			and not (studio.modular_annex != null and studio.modular_annex.is_ancestor_of(n)))
+			and not (studio.modular_annex != null and studio.modular_annex.is_ancestor_of(n)) \
+			and not _under_class(n, [SingerBooth, CreaturePerch]))
 	var stands := studio.studio_set.get_children().filter(
 			func(n): return n.is_in_group(&"lamp_stand"))
 	check("every practical in the table is a light (%d of %d)"
@@ -11054,11 +11068,18 @@ func _test_a_track_has_a_cue_for_headphones() -> void:
 	var players: Array = backend._players[2].filter(func(p: Node) -> bool: return p.has_meta(&"cue"))
 	check("played by a player of its own", players.size() == 1
 			and (players[0] as AudioStreamPlayer).bus == GodotBackend.cue_bus(2))
+	# The demo's parts render on the workers: in a busy run they may not be back yet, and a player with no
+	# part to play does not start.
+	var waited := 0
+	while not backend.parts_ready() and waited < 600:
+		await get_tree().process_frame
+		waited += 1
 	DAW.state.playing = true
 	DAW.state.position_seconds = 40.0
 	backend._sync_players()
 	var main: AudioStreamPlayer = backend._players[2][0]
-	check("the same part, at the same place in it", players[0].playing and players[0].stream == main.stream
+	check("the same part, at the same place in it (cue at %.3f s, track at %.3f s)" % [players[0].get_playback_position(),
+			main.get_playback_position()], players[0].playing and players[0].stream == main.stream
 			and absf(players[0].get_playback_position() - main.get_playback_position()) < 0.01)
 	DAW.state.playing = false
 	backend._sync_players()
@@ -45337,7 +45358,7 @@ func _test_the_airwindows_card_is_a_browser_that_sets_the_effect_and_its_knobs()
 	var g := RackHelp.airwindows("Galactic")
 	check("Galactic has Chris Johnson's text, its category and its parameters named",
 			g["text"].size() > 0 and g["categories"].has("Reverb") and g["params"].size() == 5 and g["params"][0]["letter"] == "A" and g["params"][0]["name"] == "Replace")
-	var bare := RackHelp.airwindows("WoodenChest")
+	var bare := RackHelp.airwindows("PunchyGuitar")
 	check("an effect the Airwindopedia lacks still has its parameters", bare["text"].is_empty() and bare["known"] and bare["params"].size() > 0)
 	var card := RackHelp.card(RackHelp.AW_TYPE, "Galactic")
 	var page := RackHelpScreen.card_bbcode(card)

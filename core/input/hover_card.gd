@@ -56,6 +56,10 @@ static func words(control: ControlAffordance) -> Array:
 	return [line, hint]
 
 
+## What the card said last, so the same words are not lettered again.
+var _said: Array = []
+
+
 func show_for(control: ControlAffordance, _at := Vector2.ZERO) -> void:
 	if control == null or not is_instance_valid(control) or not control.is_inside_tree():
 		hide_card()
@@ -68,15 +72,19 @@ func show_for(control: ControlAffordance, _at := Vector2.ZERO) -> void:
 		_build()
 	_on = surface
 	var said := words(control)
-	_shown = control
-	_line.text = said[0]
-	_hint.text = said[1]
-	_hint.visible = said[1] != ""
-	Lettering.fit(_line, WIDEST, _line.get_meta(&"largest"), 24)
-	# The hint wraps rather than shrinks: it is the longest thing said and the one read last.
-	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_hint.width = WIDEST / PIXEL
-	_fit_back()
+	# Lettered again only when it says something else: fitting the line, wrapping the hint and measuring
+	# both for the plate is a text shaping each, and the card was asked every physics tick.
+	if control != _shown or said != _said or not _strip.visible:
+		_shown = control
+		_said = said
+		_line.text = said[0]
+		_hint.text = said[1]
+		_hint.visible = said[1] != ""
+		Lettering.fit(_line, WIDEST, _line.get_meta(&"largest"), 24)
+		# The hint wraps rather than shrinks: it is the longest thing said and the one read last.
+		_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_hint.width = WIDEST / PIXEL
+		_fit_back()
 	var box := HoverRim.footprint(control)
 	var face := control.global_transform.orthonormalized()
 	var tall := CAP * (3.4 if _hint.visible else 1.4)

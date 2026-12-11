@@ -747,10 +747,15 @@ static func _apply_fx(state: MixState, track_idx: int, p: PackedStringArray, arg
 	var f := state.fx(track_idx, fx_idx)
 	match p[4]:
 		"name":
-			f.name = MixState.FXState.bare_name(str(args[0]))
-			f.type = MixState.FXState.type_of(str(args[0]))
-			f.remove_meta(&"plugin_ref")
-			state.fx_changed.emit(track_idx, fx_idx)
+			# Only on a change, as a send's: Reaper restates every slot on each refresh of its surfaces, and
+			# every listener heard each one again.
+			var bare := MixState.FXState.bare_name(str(args[0]))
+			var kind := MixState.FXState.type_of(str(args[0]))
+			if bare != f.name or kind != f.type:
+				f.name = bare
+				f.type = kind
+				f.remove_meta(&"plugin_ref")
+				state.fx_changed.emit(track_idx, fx_idx)
 		# dawlings's own: which third-party plugin the slot holds (format, id, name), so a guest lacking it
 		# can say so. Always after the slot's `name`, which forgets it.
 		"plugin":
@@ -769,8 +774,9 @@ static func _apply_fx(state: MixState, track_idx: int, p: PackedStringArray, arg
 				state.fx_changed.emit(track_idx, fx_idx)
 		"bypass":
 			# Reaper's `bypass` is sent as ENABLED (1 = running). The name is a trap.
-			f.enabled = _as_bool(args)
-			state.fx_changed.emit(track_idx, fx_idx)
+			if f.enabled != _as_bool(args):
+				f.enabled = _as_bool(args)
+				state.fx_changed.emit(track_idx, fx_idx)
 		# dawlings's own, from the bridge: OSC has no word for either.
 		"wet":
 			if p.size() == 5 and not is_equal_approx(f.wet, float(args[0])):

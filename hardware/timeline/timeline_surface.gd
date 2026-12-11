@@ -41,6 +41,8 @@ const WIDTH_SCALE_MIN := 0.6
 const WIDTH_SCALE_MAX := 1.6
 ## The panel was resized with the grip: the studio keeps the size in this person's layout.
 signal size_chosen(width_scale: float, lane_height: float)
+## A line for the person, said by the room (the host connects it to the session's notices).
+signal told(text: String)
 var _wide := false
 var _grip: TimelineResizeGrip
 const LANE_GAP := 0.0022

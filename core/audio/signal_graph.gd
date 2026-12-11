@@ -365,26 +365,35 @@ static func send_level(t: MixState.TrackState, slot: int) -> Vector3:
 ## that land together), so a return fed by four sends none of which is hot can still say it would
 ## pass 0 dBFS. Key sends (sidechains) go to a detector, never the ears, and are left out.
 static func arrival_level(state: MixState, dest: int) -> Vector3:
-	var amp := 0.0
-	var count := 0
-	var how := MEASURED
+	return arrivals(state).get(dest, Vector3(-INF, 0.0, UNKNOWN))
+
+
+## `arrival_level` for every track anything is sent to, from one pass over the sends: {dest: Vector3}.
+## A meter on each return asking for its own walked every send of every track once per return, which on
+## a 64-track Reaper project was 11,000 sends resolved ten times a second.
+static func arrivals(state: MixState) -> Dictionary:
+	var amp := {}
+	var count := {}
+	var how := {}
 	for index in state.tracks:
-		if index == dest:
-			continue
 		var t: MixState.TrackState = state.tracks[index]
 		for k in t.sends:
 			var sd: MixState.SendState = t.sends[k]
-			if sd.key or sd.resolve(state) != dest:
+			if sd.key:
+				continue
+			var dest := sd.resolve(state)
+			if dest == index or dest < 0:
 				continue
 			var level := send_level(t, int(k))
-			count += 1
+			count[dest] = int(count.get(dest, 0)) + 1
 			if level.z == ESTIMATED:
-				how = ESTIMATED
-			if is_finite(level.x):
-				amp += db_to_linear(level.x)
-	if count == 0:
-		return Vector3(-INF, 0.0, UNKNOWN)
-	return Vector3(linear_to_db(amp) if amp > 0.0 else -INF, float(count), how)
+				how[dest] = ESTIMATED
+			amp[dest] = float(amp.get(dest, 0.0)) + (db_to_linear(level.x) if is_finite(level.x) else 0.0)
+	var out := {}
+	for dest in count:
+		var a: float = amp[dest]
+		out[dest] = Vector3(linear_to_db(a) if a > 0.0 else -INF, float(count[dest]), how.get(dest, MEASURED))
+	return out
 
 
 ## A level in words, as a sign and a hover card say it: "−6.0 dBFS", "≈ −9.1 dBFS", "−∞ dBFS",

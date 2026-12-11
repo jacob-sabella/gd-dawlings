@@ -36,6 +36,11 @@ const GRIP_COLOURS := {"jaw": Color(1.0, 0.36, 0.25), "tongue": Color(0.36, 0.89
 ## What each grip moves: [articulator for across (body x), articulator for up (body y), sign of up].
 const GRIPS := {"jaw": ["", "jaw", -1.0], "tongue": ["tbX", "tbY", 1.0], "tip": ["ttX", "ttY", 1.0],
 		"lips": ["lipProt", "lipAp", -1.0], "velum": ["", "velum", -1.0], "larynx": ["", "larynx", 1.0]}
+## Where each grip rests (body cm) until the engine first says where the mouth is: round the PROFILE's mouth,
+## each at least 2.5 cm from the next (a grip's reach is about 1 cm), so before the voice has spoken they are
+## not all on one point where a hand can only ever reach the nearest.
+const REST_GRIPS := {"jaw": Vector2(5.5, 4.5), "tongue": Vector2(2.5, 8.5), "tip": Vector2(5.2, 8.8),
+		"lips": Vector2(7.6, 8.0), "velum": Vector2(0.5, 10.5), "larynx": Vector2(2.4, -0.6)}
 const BEADS := 48
 
 ## The far half of a head, my own proportions (body cm, y up from the glottis): for each height, how far forward the
@@ -80,6 +85,7 @@ func _ready() -> void:
 		grip.part = g
 		grip.colour = GRIP_COLOURS[g]
 		grip.head = self
+		grip.position = at(REST_GRIPS[g], 0.0)
 		add_child(grip)
 		grips[g] = grip
 	_draw()

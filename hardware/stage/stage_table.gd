@@ -172,9 +172,8 @@ func _ready() -> void:
 	DAW.track_changed.connect(_on_track_changed)
 	DAW.track_added.connect(_on_track_added)
 	DAW.fx_changed.connect(func(t: int, _f: int) -> void:
-		_refresh_room()
 		_rope_arrived(t)
-		_refresh_ropes())
+		_refresh_soon())
 	DAW.bank_changed.connect(mark_dirty)
 	DAW.project_replaced.connect(mark_dirty)
 	_hook_pan_mode()
@@ -291,10 +290,16 @@ static func has_reverb(t: MixState.TrackState) -> bool:
 	return false
 
 
+## room_track's answer, held for one refresh pass (`_refresh_deferred`); -1 outside one.
+static var _held_room := -1
+
+
 ## The project's room: the first track whose chain holds a reverb and that another track sends to
 ## (into its mix, not its key). With none, the first called ROOM_NAME with a reverb, which ADD ROOM
 ## made and nothing yet sends to. 0 for none.
 static func room_track() -> int:
+	if _held_room >= 0:
+		return _held_room
 	var s := DAW.state
 	if s == null:
 		return 0
@@ -442,14 +447,13 @@ func _on_track_changed(index: int, field: StringName) -> void:
 	if field == &"name" or field == &"colour":
 		_refresh_range()
 	# Which track is the room is any track's sends and names.
-	if field == &"sends" or field == &"name":
-		_refresh_room()
 	if field == &"sends" and _room_wanted.has(index):
 		_send_wanted(index)
 	if field == &"sends":
 		for key in _rope_wanted.keys():
 			_rope_arrived(int(_rope_wanted[key][1]))
-		_refresh_ropes()
+	if field == &"sends" or field == &"name":
+		_refresh_soon()
 	if field == &"name" and _room_asked != "":
 		_on_track_added(index)
 
@@ -706,6 +710,32 @@ func _on_track_added(index: int) -> void:
 		return
 	DAW.add_fx(index, _room_asked)
 	_room_asked = ""
+
+
+## The room and the ropes again, once, at the end of this frame. Both refresh every voice on the table, and
+## Reaper restates every plugin's name and bypass and every send on each refresh of its surfaces (on
+## connect, and after any track is added, moved or deleted): done per message, a 42-track project spent
+## 10 ms a message here, some 10 s of frames at 10 fps every time (measured with tools/budget.gd).
+var _refresh_due := false
+
+
+func _refresh_soon() -> void:
+	if _refresh_due:
+		return
+	_refresh_due = true
+	_refresh_deferred.call_deferred()
+
+
+func _refresh_deferred() -> void:
+	_refresh_due = false
+	# Every voice asks for the room and the ropes as it redraws: worked out once for the pass, not once
+	# a voice (each is a look at every send of every track: 33 a frame while Reaper's project arrives).
+	_held_room = room_track()
+	Sidechain.hold_pairs()
+	_refresh_room()
+	_refresh_ropes()
+	_held_room = -1
+	Sidechain.release_pairs()
 
 
 ## The room may be another track now, or none: the key's lettering and every voice's stalk.

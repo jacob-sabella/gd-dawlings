@@ -83,7 +83,7 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 8)
 	column.add_child(row)
 	_input = LineEdit.new()
-	_input.max_length = Session.ASSISTANT_ASK_MAX
+	_input.max_length = Assistant.ASK_MAX
 	_input.placeholder_text = "Ask about the room, or ask for a change: \"put a slow tremolo on the pad\"  (Enter sends)"
 	_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_input.text_submitted.connect(func(_t: String) -> void: _on_send())
@@ -165,14 +165,14 @@ func _on_cancel() -> void:
 func mine_running() -> int:
 	for i in range(assistant.runs.size() - 1, -1, -1):
 		var r: Dictionary = assistant.runs[i]
-		if r["status"] in [Assistant.RUNNING, Assistant.QUEUED] and (Session.is_authority() or int(r["peer"]) == Session.local_peer_id):
+		if r["status"] in [Assistant.RUNNING, Assistant.QUEUED] and assistant.answers_to(int(r["peer"])):
 			return int(r["id"])
 	return 0
 
 
 ## What the status line says: who runs it and whether it can.
 func status_text() -> String:
-	if Session.is_authority():
+	if assistant.runs_here():
 		var why := []
 		if not assistant.can_run(why):
 			return str(why[0])
@@ -192,7 +192,7 @@ func _redraw() -> void:
 	for c in _cards.get_children():
 		c.queue_free()
 	for card: Dictionary in assistant.cards.values():
-		if card["done"] or not (Session.is_authority() or int(card["who"]) == Session.local_peer_id):
+		if card["done"] or not assistant.answers_to(int(card["who"])):
 			continue
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)

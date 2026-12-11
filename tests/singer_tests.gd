@@ -222,16 +222,18 @@ func the_beat_is_locked_to_the_song() -> void:
 	var first: float = kicks[0] * 2.0 if not kicks.is_empty() else -1.0
 	check("the first kick falls on the first bar after PLAY", absf(first - 4.0) < 0.03)
 	# from half a minute to a minute on, each beat: the hit around it (a quarter beat either side, so the
-	# pattern's off-beat hats are not taken for it) starts within 15 ms of it
+	# pattern's off-beat hats are not taken for it) starts within 15 ms of it. A rise out of quiet, and over
+	# 0.15 of the peak: the voice accents its kicks (every other one about a quarter of the loudest, the rest
+	# about a half), and the softer ones follow the off-beat's long sound, whose tail a level alone mistook.
 	var peak := 0.0
 	for f in long:
 		peak = maxf(peak, absf(f.x))
 	var on_beat := 0
 	for b in range(60, 120):
-		var at := _onset(long, (b - 0.25) * 0.5, (b + 0.25) * 0.5, peak)
+		var at := _rise(long, (b - 0.25) * 0.5, (b + 0.25) * 0.5, peak * 0.15)
 		if at >= 0.0 and absf(at - b * 0.5) < 0.015:
 			on_beat += 1
-	check("half a minute to a minute on, the kicks are still on their beats (within 15 ms)", on_beat >= 57)
+	check("half a minute to a minute on, the kicks are still on their beats (within 15 ms: %d of 60)" % on_beat, on_beat >= 57)
 	var after: Array = _kicks(jumped).filter(func(k: float) -> bool: return k > 10.0)
 	var at: float = 37.3 + (after[0] - 10.0) * 2.0 if not after.is_empty() else -1.0
 	check("after a seek to mid-bar, it waits and starts again on the next bar", absf(at - 40.0) < 0.03)
@@ -242,6 +244,27 @@ static func _onset(frames: PackedVector2Array, from: float, to: float, peak: flo
 	for i in range(maxi(0, int(from * RackEngine.RATE)), mini(frames.size(), int(to * RackEngine.RATE))):
 		if absf(frames[i].x) > peak * 0.4:
 			return float(i) / RackEngine.RATE
+	return -1.0
+
+
+## When the first hit between `from` and `to` seconds starts (-1 for none): where a sound that reaches `level`
+## rose out of quiet (10 ms under half of `level`), so a sound already ringing is not taken for one.
+static func _rise(frames: PackedVector2Array, from: float, to: float, level: float) -> float:
+	var quiet := int(0.01 * RackEngine.RATE)
+	var since := quiet
+	var start := -1
+	for i in range(maxi(0, int(from * RackEngine.RATE) - quiet), mini(frames.size(), int(to * RackEngine.RATE))):
+		var v := absf(frames[i].x)
+		if v > level * 0.5:
+			if since >= quiet:
+				start = i
+			since = 0
+		else:
+			since += 1
+			if since >= quiet:
+				start = -1
+		if v > level and start >= 0 and float(start) / RackEngine.RATE >= from:
+			return float(start) / RackEngine.RATE
 	return -1.0
 
 

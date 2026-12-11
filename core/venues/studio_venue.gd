@@ -9,8 +9,9 @@ extends Venue
 ## Ceiling fittings: where, and how bright. Over the desk, the rack's corner and the deck's, and
 ## then round the ring the control room's furniture stands in now it is 11 x 8 m: the stage table,
 ## the station board and the patch stand behind the seat, the EQ wall and the patch wall on the
-## side walls, and the front corners. Only the first five, the ones over the work, cast shadows:
-## the rest are fill, and a dozen shadowed spots in one room is a dozen shadow maps for little.
+## side walls, and the front corners. Only the first two, the ones over the desk, cast shadows: the
+## rest are fill under the key light's own shadows, and each shadowed spot is a cull of the room every
+## frame (0.1 ms of CPU each at ninety tracks, tools/budget.gd's visual profile, 2026-12-10; five was 0.5).
 const DOWNLIGHTS: Array = [
 	[Vector3(-0.6, 0, -0.6), 3.2],
 	[Vector3(0.6, 0, -0.6), 3.2],
@@ -26,7 +27,7 @@ const DOWNLIGHTS: Array = [
 	[Vector3(2.6, 0, -3.1), 1.8],
 	[Vector3(-4.2, 0, 2.6), 1.8],
 ]
-const SHADOWED_DOWNLIGHTS := 5
+const SHADOWED_DOWNLIGHTS := 2
 ## The second arrangement (Venue.variant_titles): the kit, the lattice and the booth -- the rhythm and
 ## vocal neighbourhoods -- in a room of their own off the control room's left side, seen through a
 ## window over the riser, the way a real studio has its live room; the table, the synth and the

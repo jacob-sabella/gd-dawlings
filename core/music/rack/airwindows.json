@@ -7711,6 +7711,52 @@
    ]
   },
   {
+   "id": "PointyDeluxe2",
+   "title": "PointyDeluxe2",
+   "params": [
+    {
+     "name": "Top",
+     "default": 0.5
+    },
+    {
+     "name": "Fizz",
+     "default": 0.5
+    },
+    {
+     "name": "Pick",
+     "default": 0.5
+    },
+    {
+     "name": "Satan",
+     "default": 0.5
+    },
+    {
+     "name": "Danger",
+     "default": 0.5
+    },
+    {
+     "name": "Crtical",
+     "default": 0.5
+    },
+    {
+     "name": "H Meat",
+     "default": 0.5
+    },
+    {
+     "name": "L Meat",
+     "default": 0.5
+    },
+    {
+     "name": "Swing",
+     "default": 0.5
+    },
+    {
+     "name": "Bottom",
+     "default": 0.5
+    }
+   ]
+  },
+  {
    "id": "PointyGuitar",
    "title": "PointyGuitar",
    "params": [
@@ -8040,6 +8086,52 @@
     },
     {
      "name": "Rarely",
+     "default": 0.5
+    }
+   ]
+  },
+  {
+   "id": "PunchyDeluxe2",
+   "title": "PunchyDeluxe2",
+   "params": [
+    {
+     "name": "Top",
+     "default": 0.5
+    },
+    {
+     "name": "Fizz",
+     "default": 0.5
+    },
+    {
+     "name": "Pick",
+     "default": 0.5
+    },
+    {
+     "name": "Satan",
+     "default": 0.5
+    },
+    {
+     "name": "Danger",
+     "default": 0.5
+    },
+    {
+     "name": "Crtical",
+     "default": 0.5
+    },
+    {
+     "name": "H Meat",
+     "default": 0.5
+    },
+    {
+     "name": "L Meat",
+     "default": 0.5
+    },
+    {
+     "name": "Swing",
+     "default": 0.5
+    },
+    {
+     "name": "Bottom",
      "default": 0.5
     }
    ]

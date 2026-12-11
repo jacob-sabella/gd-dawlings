@@ -194,7 +194,7 @@ func stamp() -> float:
 	var h := heard()
 	var seconds: float = h["seconds"]
 	if h["playing"]:
-		seconds += AudioServer.get_output_latency()
+		seconds += OutputLatency.seconds()
 	return seconds
 
 

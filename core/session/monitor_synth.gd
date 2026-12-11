@@ -162,7 +162,7 @@ func latency_seconds() -> float:
 		return native.latency if native.latency > 0.0 else 2.0 * NativeKeys.QUANTUM / RATE
 	# The queue ahead of a key, the mix step it then waits for, and the card. Measured by the
 	# built-in probe's loopback: without the step, keys sounded 12ms after their stamps.
-	return QUEUE_FRAMES / RATE + MIX_STEP / RATE + AudioServer.get_output_latency()
+	return QUEUE_FRAMES / RATE + MIX_STEP / RATE + OutputLatency.seconds()
 
 
 ## Sound `pitch` at `velocity` locally, through `redirect` when one is set, else the native helper, else the mixing thread. Ignored while disabled.

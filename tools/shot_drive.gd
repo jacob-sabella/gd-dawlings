@@ -67,8 +67,10 @@ func _drive_drag() -> void:
 ## `--bead`: on its tick the shown bead's place on the screen, and from two ticks on the button
 ## down on it and the pointer up and down from there, 70 px each way every 1.2 s, drifting down.
 func _drive_bead() -> void:
+	if shot._bead_aim == "" or shot._ticks < shot._bead_tick:
+		return
 	var hand := _scripted_hand()
-	if hand == null or shot._bead_aim == "" or shot._ticks < shot._bead_tick:
+	if hand == null:
 		return
 	var camera := shot.get_viewport().get_camera_3d()
 	if shot._ticks == shot._bead_tick:
@@ -96,9 +98,17 @@ func _wheel(hand: MouseInteractor) -> void:
 		shot.get_viewport().push_input(wheel)
 
 
+## Found once and kept: a search of the whole tree, twice a physics tick, was a third of a 48-track
+## frame (tools/budget.gd --phases), and it ran in every session, not only in captures.
+var _hand: MouseInteractor
+
+
 func _scripted_hand() -> MouseInteractor:
+	if _hand != null and is_instance_valid(_hand) and _hand.is_inside_tree():
+		return _hand
 	var hands := shot.get_tree().root.find_children("*", "MouseInteractor", true, false)
-	return hands[0] as MouseInteractor if not hands.is_empty() else null
+	_hand = hands[0] as MouseInteractor if not hands.is_empty() else null
+	return _hand
 
 
 ## The control whose title is this -- exactly if one is, else the first that contains it.
@@ -140,6 +150,8 @@ func _screen_of(title: String) -> Vector2:
 
 
 func _drive_scripted() -> void:
+	if shot._clicks.is_empty() and shot._pulls.is_empty():
+		return
 	var hand := _scripted_hand()
 	if hand == null:
 		return

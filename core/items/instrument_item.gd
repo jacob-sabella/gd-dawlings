@@ -362,7 +362,7 @@ static func on_fast_path() -> bool:
 
 ## How late a hit here is heard (s): the fast path's figure, or Godot's output on MONITOR.
 static func path_latency() -> float:
-	return float(fast_latency.call()) if on_fast_path() else AudioServer.get_output_latency()
+	return float(fast_latency.call()) if on_fast_path() else OutputLatency.seconds()
 
 
 ## The tag's line for which way a hit here is heard, and its figure, as the platter's tag says its

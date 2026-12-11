@@ -157,7 +157,7 @@ func host_heard() -> Dictionary:
 	var s := DAW.state
 	if s == null:
 		return {"seconds": 0.0, "playing": false, "recording": false, "valid": false}
-	var heard := s.position_seconds - AudioServer.get_output_latency()
+	var heard := s.position_seconds - OutputLatency.seconds()
 	return {"seconds": heard, "playing": s.playing,
 			"recording": s.recording and s.playing and s.takes_at(heard), "valid": true}
 

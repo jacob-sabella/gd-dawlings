@@ -312,7 +312,7 @@ func position() -> float:
 	if not playing:
 		return _held_at
 	var t := _player.get_playback_position() + AudioServer.get_time_since_last_mix() \
-			- AudioServer.get_output_latency()
+			- OutputLatency.seconds()
 	return clampf(t, 0.0, seconds)
 
 

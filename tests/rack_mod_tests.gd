@@ -74,6 +74,11 @@ func manifests_equal_the_old_tables() -> void:
 		var engine: String = m["type"]
 		var ty := "builtin." + engine
 		var e := reg.rack_module_entry(ty)
+		# A module its mod hides (the Airwindows mod's engine module, whose effects are modules of their own)
+		# keeps the engine's sound and jacks, but its own group and words, so the palette does not show it.
+		if e["group"] == RackCatalogue.HIDDEN_GROUP:
+			same_sound = same_sound and e["sound"] == {"kind": "engine", "type": engine}
+			continue
 		same_text = same_text and e["title"] == m["title"] and e["group"] == m["group"] and e["blurb"] == m["blurb"]
 		var spec := RackCatalogue.spec(ty)
 		var plain: Dictionary = m.duplicate()
@@ -108,9 +113,10 @@ func manifests_equal_the_old_tables() -> void:
 	check("and is within 0.003 of the old floats", close_skin)
 	check("every orb pad has the old table's two knobs, and a module without one has none", same_pads)
 	check("every old pad belongs to a module the engine has", legacy["pad_knobs"].keys().all(func(k: String) -> bool: return k in engine_types))
-	check("the palette groups are the old ones in the old order, and every module is in one",
-			str(RackCatalogue.groups()) == str(legacy["groups"])
-			and types.all(func(x: String) -> bool: return RackCatalogue.spec(x)["group"] in RackCatalogue.groups()))
+	# A mod may add groups of its own after them (the Airwindows mod's, for its effects).
+	check("the palette groups begin with the old ones in the old order, and every module is in one",
+			str(RackCatalogue.groups().slice(0, legacy["groups"].size())) == str(legacy["groups"])
+			and types.all(func(x: String) -> bool: return RackCatalogue.spec(x)["group"] in RackCatalogue.groups() + [RackCatalogue.HIDDEN_GROUP]))
 	check("a module no mod gives a skin has the plain one, and no pad", RackSkin.of("nope") == RackSkin.DEFAULT and RackWall.pad_knobs("nope").is_empty())
 	# Presets.
 	var old_names: Array = legacy["presets"].map(func(p: Dictionary) -> String: return p["name"])

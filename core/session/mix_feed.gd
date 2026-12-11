@@ -443,7 +443,7 @@ func _listen_loop() -> void:
 			# next 10.7ms, so on average the frame being heard is half a gulp behind the last
 			# frame it took.
 			heard.observe(_jitter.read_frame() - queued - MIX_STEP * 0.5
-					- AudioServer.get_output_latency() * RATE, Time.get_ticks_usec())
+					- OutputLatency.seconds() * RATE, Time.get_ticks_usec())
 		OS.delay_usec(500)
 
 
@@ -510,7 +510,7 @@ func stats() -> Dictionary:
 		var queue_ms := 0.0
 		if _playback != null:
 			queue_ms = (_queue_capacity - _playback.get_frames_available()) * 1000.0 / RATE
-		var output_ms := 0.0 if drain else AudioServer.get_output_latency() * 1000.0
+		var output_ms := 0.0 if drain else OutputLatency.seconds() * 1000.0
 		var one_way := maxf(0.0, _rtt_ms) * 0.5
 		out["rtt_ms"] = _rtt_ms
 		out["jitter_ms"] = _jitter.jitter_ms()

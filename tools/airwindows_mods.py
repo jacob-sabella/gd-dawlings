@@ -99,7 +99,7 @@ def main():
         "version": "2.0.0", "author": "Chris Johnson (Airwindows); wrapper by dawlings",
         "description": "Every Airwindows effect as a rack module of its own, found by name or kind in the module finder.",
         "licence": {"spdx": "MIT", "copyright": "Copyright (c) 2018 Chris Johnson"},
-        "source": {"kind": "submodule", "path": "vendor/airwindows", "commit": "94cb679",
+        "source": {"kind": "submodule", "path": "vendor/airwindows", "commit": "9ee15bc",
                    "upstream": "https://github.com/airwindows/airwindows"},
         "groups": [{"id": "Airwindows", "title": "Airwindows", "order": 8}, {"id": "Internal", "title": "Internal", "order": 99}],
         "provides": entries,

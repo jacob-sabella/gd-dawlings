@@ -67,42 +67,61 @@ static func feeds(from: int, to: int) -> bool:
 	var state := DAW.state
 	if state == null or from == to or not state.tracks.has(from) or not state.tracks.has(to):
 		return false
+	return (carried(state, folders(state), from) as Dictionary).has(to)
+
+
+## Every track `from`'s sound reaches (track -> true): through the folders it plays through and the
+## sends of each track it reaches, a return's own sends too; a key send does not count. `folder` is
+## `folders(state)`, worked out once by a caller that asks for many tracks.
+static func carried(state: MixState, folder: Dictionary, from: int) -> Dictionary:
 	var seen := {from: true}
+	var out := {}
 	var reached: Array = [from]
 	while not reached.is_empty():
 		var t: int = reached.pop_back()
-		var next: Array = [_folder_of(state, t)]
+		var next: Array = [int(folder.get(t, 0))]
 		for sd: MixState.SendState in (state.tracks[t] as MixState.TrackState).sends.values():
 			if not sd.key:
 				next.append(sd.resolve(state))
 		for d: int in next:
-			if d == to:
-				return true
 			if d > 0 and not seen.has(d) and state.tracks.has(d):
 				seen[d] = true
+				out[d] = true
 				reached.append(d)
-	return false
+	return out
 
 
 ## Whether track `index` is a return: some track sends its sound there (a key send does not).
 static func is_return(index: int) -> bool:
-	var state := DAW.state
+	return returns(DAW.state).has(index)
+
+
+## Every return (track -> true), in one pass over the sends.
+static func returns(state: MixState) -> Dictionary:
+	var out := {}
 	if state == null:
-		return false
+		return out
 	for t in state.track_indices():
 		for sd: MixState.SendState in (state.tracks[t] as MixState.TrackState).sends.values():
-			if not sd.key and sd.resolve(state) == index:
-				return true
-	return false
+			if not sd.key:
+				var d: int = sd.resolve(state)
+				if d > 0:
+					out[d] = true
+	return out
 
 
 ## The folder track `index` plays through, 0 for none (the master), as GodotBackend.parent_of
 ## finds it, from the folder depths in track order.
 static func _folder_of(state: MixState, index: int) -> int:
+	return int(folders(state).get(index, 0))
+
+
+## Every track's folder (track -> the folder track it plays through, 0 for the master), in one pass.
+static func folders(state: MixState) -> Dictionary:
+	var out := {}
 	var stack: Array = []
 	for i in state.track_indices():
-		if i == index:
-			return stack[-1] if not stack.is_empty() else 0
+		out[i] = stack[-1] if not stack.is_empty() else 0
 		var depth: int = (state.tracks[i] as MixState.TrackState).folder_depth
 		if depth > 0:
 			stack.append(i)
@@ -110,7 +129,7 @@ static func _folder_of(state: MixState, index: int) -> int:
 			for _n in -depth:
 				if not stack.is_empty():
 					stack.pop_back()
-	return 0
+	return out
 
 
 ## What the wall says where it has nothing to show, and why.
@@ -229,17 +248,35 @@ static func clashes(spectra: Dictionary, reference := NAN) -> Array:
 	var ref := reference_of(spectra) if is_nan(reference) else reference
 	var tracks: Array = spectra.keys()
 	tracks.sort()
+	var state := DAW.state
+	var rets := returns(state)
+	var folder := folders(state) if state != null else {}
+	# What each track carries, worked out once: per pair it was two walks of the routing, each step a
+	# scan of every track for its folder, and 40 tracks spent 18 ms a redraw of the EQ wall here.
+	var carries := {}
 	var wet := {}
+	# Each track's bands above the loud line, as bits: a pair with none in common cannot clash, and
+	# most pairs are skipped on one AND rather than 31 comparisons.
+	var loud := {}
+	var line := ref + LOUD_DB
 	for t in tracks:
-		wet[t] = is_return(t)
+		wet[t] = rets.has(t)
+		carries[t] = carried(state, folder, t) if state != null and state.tracks.has(t) else {}
+		var bands: PackedFloat32Array = spectra[t]
+		var bits := 0
+		if bands.size() == BANDS:
+			for i in BANDS:
+				if bands[i] > line:
+					bits |= 1 << i
+		loud[t] = bits
 	var out: Array = []
 	for n in tracks.size():
 		for m in range(n + 1, tracks.size()):
 			var a: PackedFloat32Array = spectra[tracks[n]]
 			var b: PackedFloat32Array = spectra[tracks[m]]
-			if a.size() != BANDS or b.size() != BANDS:
+			if a.size() != BANDS or b.size() != BANDS or (int(loud[tracks[n]]) & int(loud[tracks[m]])) == 0:
 				continue
-			if feeds(tracks[n], tracks[m]) or feeds(tracks[m], tracks[n]):
+			if (carries[tracks[n]] as Dictionary).has(tracks[m]) or (carries[tracks[m]] as Dictionary).has(tracks[n]):
 				continue
 			var from := -1
 			var score := 0.0

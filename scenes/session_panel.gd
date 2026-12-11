@@ -1275,7 +1275,7 @@ func _refresh_midi() -> void:
 			+ ("\nPlayed by its own audio node, %.1f ms from key to output, before your sound card's own." % late
 					if gm.synth.native != null else ""))
 	_monitor_volume.editable = gm.monitor and MonitorSynth.available()
-	_item_latency.text = item_latency_text(AudioServer.get_output_latency())
+	_item_latency.text = item_latency_text(OutputLatency.seconds())
 	_through_track.visible = gm.host_records()
 	if _through_track.button_pressed != gm.through_track:
 		_through_track.set_pressed_no_signal(gm.through_track)
@@ -1692,10 +1692,10 @@ func _build_discord(column: VBoxContainer) -> void:
 	column.add_child(_discord_sources)
 	if Session.discord != null:
 		Session.discord.changed.connect(_refresh_discord)
-	DAW.timeline_changed.connect(_refresh_discord)
+	DAW.timeline_changed.connect(_refresh_discord_soon)
 	DAW.track_changed.connect(func(_index: int, field: StringName):
 		if field == &"name":
-			_refresh_discord())
+			_refresh_discord_soon())
 	_refresh_discord()
 
 
@@ -1708,6 +1708,20 @@ func _discord_choices() -> Array:
 		for index in DAW.state.track_indices():
 			out.append(["track:%d" % index, "Track %d  %s" % [index, DAW.state.track(index).name]])
 	return out
+
+
+## `_refresh_discord` once, at the end of this frame: the DAW says a timeline or a name changed once a
+## message, and a Reaper project arriving is hundreds of them a frame for seconds (2 ms a frame here).
+func _refresh_discord_soon() -> void:
+	if _discord_due:
+		return
+	_discord_due = true
+	(func() -> void:
+		_discord_due = false
+		_refresh_discord()).call_deferred()
+
+
+var _discord_due := false
 
 
 func _refresh_discord() -> void:

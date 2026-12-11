@@ -1,5 +1,5 @@
 {
- "source": "airwindows/airwindows Airwindopedia.txt (MIT, Chris Johnson) at 94cb679",
+ "source": "airwindows/airwindows Airwindopedia.txt (MIT, Chris Johnson) at 9ee15bc",
  "categories": {
   "Ambience": [
    "Echojam",
@@ -30,6 +30,7 @@
    "Ensemble"
   ],
   "Amp Sims": [
+   "PunchyDeluxe2",
    "PunchyDeluxe",
    "ChimeyDeluxe",
    "ChimeyGuitar2",
@@ -472,6 +473,7 @@
   "Tone Color": [
    "ChannelX",
    "WoodenBox",
+   "WoodenChest",
    "BussColors4",
    "Channel9",
    "Apicolypse",
@@ -4574,6 +4576,21 @@
     "Amp Sims"
    ]
   },
+  "PunchyDeluxe2": {
+   "summary": "PunchyDeluxe2 is more useable PunchyDeluxe.",
+   "text": [
+    "No more fiddling with little sliders unless you actually want to!",
+    "PunchyDeluxe2 is hot on the heels of PunchyDeluxe, because I found some stuff to do that made it a lot better.",
+    "Instead of a Hell (as in, Slipperman called this band 'road to hell, lose a windshield up here') there's a Top control. Instead of Rarely (Slipperman said 'never say never, just say rarely') there's a Bottom control. And they still control the bands they used to control.",
+    "Only now, they set up a baseline where all the other controls start… and that changes everything.",
+    "If you want some top boost and bright crunchiness, you can start by just increasing Top. It'll take care of everything. Lows too intense, need to rein them in? Previously a headache, now you can just turn Bottom down. It'll scale anything else you had set up, letting you just bring it into focus.",
+    "PunchyDeluxe2 uses fewer gain stages than PunchyDeluxe did. That's partly to cut back on the CPU hungriness slightly, but it's also because the new version lends itself to traditional amp sounds. Since its saturation is so extremely smooth, this gives you a more useable adjustment range for all the controls, making it easier to dial in less high-saturation sounds."
+   ],
+   "more": true,
+   "categories": [
+    "Amp Sims"
+   ]
+  },
   "PurestAir": {
    "summary": "PurestAir is a brightness experiment.",
    "text": [
@@ -6212,6 +6229,20 @@
     "It's more complicated, though, because as usual I'm exploring the larger ideas around that. The very most obvious thing to do would be 'take the impulse response of an acoustic guitar, maybe if you're feeling ambitious try to strip out the original electric's tone quality or put big tone controls on or something, done'. But it might not be that simple…",
     "What's an acoustic guitar sound, anyway? Vibrations of wood, extra sonorities, resonances. Except those are called 'wolf tones' and are always bad. And anything we add along those lines will be other forms of wolf tones or resonator-guitar clangs, and will be bad. So what then?",
     "One thing about an acoustic guitar is, it's also a miniature room made out of wood. It vibrates, but also it reverberates. And I've been putting all this work into reverbs over the years… so what if I run the same grueling search for interesting, well-balanced rooms, but on miniature spaces? (never mind that I've only recently discovered new ways for the rooms to be better balanced!)"
+   ],
+   "more": true,
+   "categories": [
+    "Tone Color"
+   ]
+  },
+  "WoodenChest": {
+   "summary": "WoodenChest is like a slightly larger reverb for converting DI to acoustic.",
+   "text": [
+    "The request was for a plugin like WoodenBox to improve the sound of an upright bass, presumably recorded without enough oomph, perhaps through a piezo bridge pickup.",
+    "Thing is, WoodenBox wasn't simply a 'acoustic guitar-ifier'. It doesn't specifically have any guitar-body elements. It's not an IR. It's a tiny ambience… so tiny, it's like a room the size of a large box. It's not even wooden, technically! That would be a limiting factor, but there isn't anything but ambience, done the way I do small reverbs.",
+    "Going slightly larger wasn't a challenge… but it unlocked some very interesting spaces.",
+    "It's not surprising that it takes bad DAW pianos and makes them sound more physical. What I didn't expect was taking DI Fender Rhodes, a real one, and making that sound like a record. I think of DI Rhodes as already being an acceptable sound, even a great one, but the next thing you know it sounds realer, more like itself, solid.",
+    "I tried already-miked amp tones. They turned floofier, peeled themselves off the speakers and picked up a texture that was like what I'd expect a miked amp's speaker to sound like. I could make it lose all definition, or bring it as much as I liked, just with the dry/wet control."
    ],
    "more": true,
    "categories": [
