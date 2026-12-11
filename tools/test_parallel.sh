@@ -14,6 +14,16 @@ cd "$(dirname "$0")/.."
 n="${1:-4}"
 work="$(mktemp -d "${TMPDIR:-/tmp}/dawlings_shards.XXXXXX")"
 start=$(date +%s)
+# The modular room's engine is built once here, before any shard starts. Each shard building it on first
+# use (RackEngine.binary runs tools/rack_build.sh) had six processes relink build/rack/rack at once, and
+# a shard that ran it while another was writing it failed every module's render.
+if [ -z "${DAWLINGS_RACK:-}" ]; then
+  rack="$(tools/rack_build.sh 2>/dev/null | tail -1)"
+  if [ -n "$rack" ] && [ -x "$rack" ]; then
+    export DAWLINGS_RACK="$PWD/${rack#./}"
+    [ -f vendor/chimera/public/data/cmudict.txt.gz ] && export DAWLINGS_CMUDICT="${DAWLINGS_CMUDICT:-$PWD/vendor/chimera/public/data/cmudict.txt.gz}"
+  fi
+fi
 pids=()
 for i in $(seq 1 "$n"); do
   d="$work/shard$i"; mkdir -p "$d/data" "$d/cache" "$d/config" "$d/job"

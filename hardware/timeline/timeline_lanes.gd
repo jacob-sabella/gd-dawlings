@@ -390,7 +390,7 @@ func _lose_held() -> void:
 	_hit = []
 	_dragged = true
 	if was_dragging:
-		Session.notice.emit("That clip changed while you held it, so the drag was dropped.")
+		surface.told.emit("That clip changed while you held it, so the drag was dropped.")
 
 
 ## How far in front of the lanes' face the hand holding them is (m), or NAN for a mouse, whose

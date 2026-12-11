@@ -61,6 +61,20 @@ static func find_claude() -> String:
 
 
 ## Whether this machine can run the assistant, and if not why not (it says so on the panel).
+## The longest question that may be asked (Session.ASSISTANT_ASK_MAX): for a surface's typing box.
+const ASK_MAX := Session.ASSISTANT_ASK_MAX
+
+
+## Whether the assistant runs on this machine (the host's), rather than mirroring the host's.
+func runs_here() -> bool:
+	return Session.is_authority()
+
+
+## Whether this machine may act on something asked from `peer`: its own asks, or any on the host.
+func answers_to(peer: int) -> bool:
+	return Session.is_authority() or peer == Session.local_peer_id
+
+
 func can_run(why: Array = []) -> bool:
 	if not Session.is_authority():
 		why.append("the assistant runs on the host's machine")

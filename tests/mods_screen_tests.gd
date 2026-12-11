@@ -159,7 +159,9 @@ func the_describe_script_prints_the_rows() -> void:
 	check("it prints the shipped mods, ok", by_id.has("builtin.daisysp") and by_id["builtin.daisysp"][0] == "ok" and by_id["builtin.daisysp"][4] == "submodule vendor/daisysp @ 2c72eaf")
 	check("the bad manifest is a line with the parser's reason", by_id.has("b_bad_json") and by_id["b_bad_json"][0] == "unavailable" and by_id["b_bad_json"][6].begins_with("bad_json"))
 	check("the missing binary is a line with its reason", by_id.has("test.tool") and by_id["test.tool"][0] == "unavailable" and by_id["test.tool"][6].begins_with("binary_missing"))
-	check("it ends with a count", lines[lines.size() - 1] == "# 12 mods, 5 unavailable")
+	# The shipped mods, and the seven folders _make_root writes (five of them unavailable).
+	var shipped := DirAccess.get_directories_at(ModRegistry.SHIPPED_ROOT).size()
+	check("it ends with a count (%s)" % lines[lines.size() - 1], lines[lines.size() - 1] == "# %d mods, 5 unavailable" % (shipped + 7))
 	code = OS.execute("bash", [script, "--strict"], out, false)
 	check("a clean registry exits 0 (%d)" % code, code == 0)
 	_clear(TMP)

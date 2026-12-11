@@ -179,7 +179,7 @@ func press(word: String) -> void:
 
 ## The question typed: on the monitor a box, in a headset a pad under the face.
 func ask_by_typing() -> void:
-	var limit := Session.ASSISTANT_ASK_MAX
+	var limit := Assistant.ASK_MAX
 	if get_viewport() != null and get_viewport().use_xr:
 		var old := get_node_or_null("TypingPad")
 		if old != null:

@@ -399,7 +399,7 @@ func toggle_keys() -> void:
 	keys_on = not keys_on
 	keys_asked = keys_on and engaged
 	if keys_asked:
-		Session.notice.emit("The pads have W, A, S and D: KEYS gives them back, and the arrows still walk.")
+		said.emit("The pads have W, A, S and D: KEYS gives them back, and the arrows still walk.")
 	refresh()
 
 

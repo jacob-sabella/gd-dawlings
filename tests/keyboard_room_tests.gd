@@ -62,6 +62,8 @@ func _rig(role: int = Session.Role.SOLO, me := 1) -> MixState:
 	for index in s.track_indices():
 		s.track(index).items.clear()
 	_timeline = TimelineSurface.new()
+	# As the room wires it (SurfaceHost): what the timeline tells the person is a session notice.
+	_timeline.told.connect(func(text: String) -> void: Session.notice.emit(text))
 	t.add_child(_timeline)
 	_timeline._process(0.0)
 	_timeline.set_view(0.0, 40.0)

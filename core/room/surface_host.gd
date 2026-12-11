@@ -376,6 +376,7 @@ func _build_surfaces() -> void:
 	if Session.layout != null:
 		studio.timeline.set_size(Session.layout.timeline_width_scale, Session.layout.timeline_lane_height)
 	studio.timeline.size_chosen.connect(studio.venue_switch._on_timeline_size_chosen)
+	studio.timeline.told.connect(func(text: String) -> void: Session.notice.emit(text))
 	studio.studio_set.add_child(studio.timeline)
 	studio.mount.register(studio.timeline)
 	# A write bead pulled out shows its lane on the timeline, so the pass is seen to land there.
