@@ -66,7 +66,7 @@ jobs:
           for os in linux windows; do
             mv "dawlings-$os" dawlings
             zip -qr "dawlings-${{ steps.ver.outputs.tag }}-$os.zip" dawlings
-            rm -rf dawlings
+            mv dawlings "dawlings-$os"   # kept as folders for itch.io, which patches plain files
           done
 
       - name: Tag and publish GitHub release
@@ -77,6 +77,33 @@ jobs:
             --target "${{ github.sha }}" \
             --title "dawlings ${{ steps.ver.outputs.version }}" \
             --notes-file docs/playtest.md --generate-notes
+
+      # itch.io, through butler: one channel per platform, each push uploading only what changed since the
+      # last, and the itch app updating its players the same way. Needs the BUTLER_API_KEY secret (an
+      # itch.io API key) and the ITCH_TARGET variable (user/game, from the page's address); without
+      # either it is skipped. The page has to exist first. See RELEASING.md.
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+          ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BUTLER_API_KEY}" ] || [ -z "${ITCH_TARGET}" ]; then
+            echo "::notice::Not pushed to itch.io: set the BUTLER_API_KEY secret and the ITCH_TARGET variable."
+            exit 0
+          fi
+          BUTLER_VERSION=15.32.0
+          BUTLER_SHA256=5db7b053fc9b578b86ffaf3520a12b952eb95c9225171cc5720dfbc9fe4574b3
+          curl -fsSL -o butler.zip "https://github.com/itchio/butler/releases/download/v${BUTLER_VERSION}/butler-linux-amd64.zip"
+          printf '%s  %s\n' "$BUTLER_SHA256" butler.zip | sha256sum -c -
+          unzip -jq butler.zip -d butler-bin
+          chmod +x butler-bin/butler
+          for os in linux windows; do
+            cp "deploy/itch/$os.itch.toml" "build/dawlings-$os/.itch.toml"
+            butler-bin/butler validate "build/dawlings-$os"
+            butler-bin/butler push "build/dawlings-$os" "${ITCH_TARGET}:$os" --userversion "$VERSION"
+          done
 
       - name: Open next-development-version bump PR
         env:

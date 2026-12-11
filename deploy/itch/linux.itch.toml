@@ -1,0 +1,7 @@
+# What the itch app launches from the linux build. Each build holds more than one program -- the game,
+# dawkit's plugin scanner, the modular room's rack engine -- so the app is told which is the game
+# rather than asking the player. Copied in as .itch.toml by .github/workflows/release-stable.yml.
+
+[[actions]]
+name = "play"
+path = "dawlings.x86_64"
