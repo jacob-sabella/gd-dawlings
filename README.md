@@ -1,5 +1,7 @@
 # dawlings
 
+[![dawlings on itch.io](https://img.shields.io/badge/itch.io-dawlings-FA5C5C?logo=itchdotio&logoColor=white)](https://soulofset.itch.io/dawlings)
+
 A room full of hardware instead of a window full of panels. Multiplayer: several people stand
 in the same studio and work the same desk.
 
