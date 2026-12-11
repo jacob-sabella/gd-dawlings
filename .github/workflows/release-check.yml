@@ -135,6 +135,14 @@ jobs:
           cp addons/dawkit/bin/dawkit_scan.windows.x86_64.exe build/windows/
           cp docs/playtest.md build/linux/README.md
           cp docs/playtest.md build/windows/README.md
+          # Credit for everything the game uses that is not its own, and the licences: CREDITS.md and
+          # THIRD_PARTY_NOTICES.md as the repository has them, and the engine's own licence and libraries from
+          # the engine that exported the build.
+          for os in linux windows; do
+            cp CREDITS.md THIRD_PARTY_NOTICES.md "build/$os/"
+            godot --headless --path . -s tools/engine_licence.gd -- "build/$os/GODOT_LICENSE.txt"
+            test -s "build/$os/GODOT_LICENSE.txt"
+          done
           test -s build/linux/dawlings.x86_64 && test -s build/windows/dawlings.exe
           ls build/linux/libdawkit.* build/windows/libdawkit.*
 

@@ -24,3 +24,19 @@ just before an export.
 
 dawkit is a public submodule, so no deploy key or token is needed; the default `GITHUB_TOKEN`
 creates the releases.
+
+## itch.io
+
+`release-stable.yml` also pushes each release to itch.io with butler: the Linux build to the `linux` channel and the
+Windows build to `windows`, as plain folders, versioned with `VERSION`. butler uploads only what changed since the last
+push, and the itch app updates its players' copies the same way. `deploy/itch/<os>.itch.toml` goes in as each
+build's `.itch.toml`, telling the itch app which of a build's programs is the game.
+
+It is skipped, with a notice, until both of these are set:
+
+- the page exists (itch.io/game/new, Kind of project: Downloadable), and its `user/game` (from the page's address,
+  `user.itch.io/game`) is the repository variable `ITCH_TARGET`;
+- an itch.io API key (itch.io/user/settings/api-keys) is the repository secret `BUTLER_API_KEY`.
+
+The page's description carries the credits: paste `CREDITS.md` (it is also in every build, with
+`THIRD_PARTY_NOTICES.md` and the engine's `GODOT_LICENSE.txt`). Keep it in step when something is vendored or added.

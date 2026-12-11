@@ -1,5 +1,8 @@
 # Third-party code
 
+Everything else the game uses that is not its own (the engine, fonts, textures, models, the multiplayer server and
+the projects the visuals learned from) is credited in `CREDITS.md`.
+
 Pulled in as git submodules pinned to an exact commit, never copied into this tree.
 
 | Path | Upstream | Pinned at | Licence |
@@ -9,7 +12,7 @@ Pulled in as git submodules pinned to an exact commit, never copied into this tr
 | `vendor/mutable-eurorack/stmlib` | https://github.com/pichenettes/stmlib | `e3bd7c9`, as Mutable Instruments pins it | MIT |
 | `vendor/airwindows` | https://github.com/airwindows/airwindows (Chris Johnson; the plugin sources are compiled in place, against a host stand-in written for this project, not Steinberg's VST SDK) | `9ee15bc` | MIT, Copyright (c) 2018 Chris Johnson (the repository's LICENSE; each source file's header says the same) |
 | `vendor/daisysp` | https://github.com/electro-smith/DaisySP | `2c72eaf` | MIT (its `DaisySP-LGPL` folder is not used; used for the oscillators, filters, effects, drums, physical models and noise sources of `native/rack/modules_core.cc` and `modules_daisy.cc`) |
-| `vendor/chimera` | https://github.com/jamesondh/chimera-vocal-synth (Jameson Hodge's CHIMERA physical-model voice; its `chimera` and `chimera-wasm` crates are built from the checkout as a static library by `native/voice`, for the rack's VOICE module, the vocal booth's singer and the bestiary) | `1d3ea49` | MIT, Copyright (c) 2026 Jameson Hodge |
+| `vendor/chimera` | https://github.com/jamesondh/chimera-vocal-synth (Jameson Hodge's CHIMERA physical-model voice; its `chimera` and `chimera-wasm` crates are built from the checkout as a static library by `native/voice`, for the rack's VOICE module, the vocal booth's singer and the bestiary) | `ee72b2f` | MIT, Copyright (c) 2026 Jameson Hodge |
 
 Only the `vendor/mutable-eurorack/stmlib` submodule is initialised inside the Mutable Instruments
 checkout; its AVR submodules are not.
@@ -45,6 +48,7 @@ its own BSD-style licence, Copyright (C) 1993-2015 Carnegie Mellon University; t
 | serde, serde_core | 1.0.229 | MIT OR Apache-2.0 |
 | serde_json | 1.0.154 | MIT OR Apache-2.0 |
 | simd-adler32 | 0.3.10 | MIT |
+| smallvec | 1.16.6 | MIT OR Apache-2.0 |
 | zmij | 1.0.23 | MIT |
 
 `serde_derive`, `proc-macro2`, `quote`, `syn` and `unicode-ident` run only at build time (MIT OR Apache-2.0;
