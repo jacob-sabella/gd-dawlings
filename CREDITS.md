@@ -69,8 +69,8 @@ it loads.
 
 ## Where the visuals came from
 
-I wrote the audio-reactive visuals myself, from how these projects describe their techniques. None of their code,
-shaders or presets is in the game. I'm listing them because I learned a lot from them.
+Claude built the audio-reactive visuals as its own systems, working from these projects and how they do things. None
+of their code, shaders or presets is copied into the game, but the ideas came from them, so they're listed here.
 
 - cava by Karl Stavestrand, for the falling bars. MIT. https://github.com/karlstav/cava
 - woscope by m1el, for the scope beam. MIT. https://github.com/m1el/woscope
